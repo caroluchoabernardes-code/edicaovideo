@@ -1,0 +1,126 @@
+{
+  "spec_version": 1,
+  "name": "reel-explicativo-karaoke-roxo",
+  "summary": "Reel vertical explicativo de saúde: abertura com selfie + b-roll de identificação, virada para mecanismo científico com b-roll de laboratório/3D e cards de papel, e fechamento com autoridade em talking head; legenda karaokê branca com caixa roxa palavra a palavra.",
+  "source": {
+    "duration_s": 73.8,
+    "analyzed_at": "2026-12-03",
+    "notes": "Reel próprio da usuária. Só o estilo foi extraído; nenhum rosto, texto falado ou marca d'água foi copiado."
+  },
+
+  "format": {
+    "width": 1080, "height": 1920, "fps": 30,
+    "orientation": "vertical",
+    "safe_margins_pct": { "top": 12, "bottom": 16, "sides": 7 }
+  },
+
+  "pacing": {
+    "median_shot_s": 1.7,
+    "shot_s_range": [0.6, 6.7],
+    "cuts_per_minute": 30,
+    "curve": "constante (~2,0 s) do início ao fim; uma rajada de 5-6 cortes de 0,07-0,1 s no meio (≈40% do vídeo) como 'glitch' de transição para o bloco científico; talking head pode segurar até 5-6 s",
+    "beat_synced": true,
+    "hook_max_s": 2.0
+  },
+
+  "palette": {
+    "background": "#295CB4",
+    "text_primary": "#FFFFFF",
+    "accent": "#7200EC",
+    "extra": ["#000000", "#2B2B28", "#E8DFCC", "#1E6FC0"],
+    "mood": "b-roll fotográfico realista; bloco científico com grade fria azul/ciano; destaque roxo saturado só nas legendas"
+  },
+
+  "typography": {
+    "family_vibe": "sans geométrica extra-bold (Poppins/Montserrat ExtraBold)",
+    "fallback_stack": "Poppins, Montserrat, Arial Black, sans-serif",
+    "case": "UPPERCASE",
+    "weight": 800,
+    "headline_size_pct_h": 3.6,
+    "effects": ["contorno/sombra preta 2-3 px para leitura sobre qualquer fundo", "entrelinha apertada (~1.0)", "centralizado"],
+    "secondary": "nos cards de papel: fonte de máquina de escrever/manuscrita minúscula, preta, 1.5-2% da altura"
+  },
+
+  "captions": {
+    "present": true,
+    "style": "karaoke",
+    "max_words_per_screen": 5,
+    "lines_max": 2,
+    "position": "lower-third",
+    "position_pct_h": [72, 82],
+    "highlight": { "mode": "box", "value": "#7200EC", "text_color": "#FFFFFF", "radius_px": 4, "padding_pct_h": 0.4 },
+    "container": "none",
+    "behavior": "a frase inteira aparece de uma vez; a caixa roxa pula para a palavra falada no momento exato (troca seca, sem animação); acentos devem sair em MAIÚSCULA (É, Ã, Ç)"
+  },
+
+  "layout": {
+    "system": "full-bleed",
+    "description": "Toda tomada ocupa o quadro inteiro (9:16). Legenda sempre no mesmo lugar (72-82% da altura). Sem molduras, sem tela dividida.",
+    "recurring_devices": [
+      "selfie de espelho/elevador como abertura e como fechamento (callback)",
+      "card de textura de papel azul (#295CB4) como 'respiro' entre blocos",
+      "transição de papel rasgado (camadas de jornal/papel envelhecido varrendo na diagonal, ~0,5 s)",
+      "lousa escura com nota de papel presa por tachinha azul que cai do topo, com definição curta em manuscrito",
+      "faixa de papel rasgado cortando a tela horizontalmente para empilhar duas imagens (laboratório em cima, cena em baixo)",
+      "ícones 3D de células/moléculas flutuando sobre b-roll"
+    ]
+  },
+
+  "shots": {
+    "types_ratio": { "broll_stock_or_ai": 0.50, "motion_graphics_cards": 0.12, "talking_head": 0.35, "selfie": 0.03 },
+    "order": "0-40%: b-roll de identificação (rotina, academia, cansaço) e de ciência (laboratório, DNA 3D); 40-60%: cards e transições de papel; 60-100%: talking head da especialista e da dupla de especialistas, intercalado com b-roll de consultório",
+    "camera": "b-roll com leve push-in; talking head em plano médio com câmera na mão, estável",
+    "transitions": ["corte seco (padrão)", "papel rasgado diagonal ~0,5 s", "rajada de micro-cortes 0,07-0,1 s", "desfoque/flash de luz quente curto antes de palavra-chave"]
+  },
+
+  "motion": {
+    "idle": "push-in lento ~2%/s nas imagens estáticas e b-roll",
+    "on_beat": "corte no pico de áudio (92% dos cortes caem em pico)",
+    "text_in": "frase entra seca junto com o corte; caixa roxa salta palavra a palavra",
+    "text_out": "corte seco"
+  },
+
+  "audio": {
+    "voiceover": true,
+    "music": "trilha contínua por baixo da voz, discreta; pausas curtas de 0,4-0,6 s entre blocos",
+    "words_per_second": 3.2,
+    "sfx": ["thump/impacto grave nos cortes de bloco", "pop/tap nas entradas de card", "swell curto no início"]
+  },
+
+  "script_formula": {
+    "hook": "pergunta de identificação em 2ª pessoa nos primeiros 2 s ('Já reparou que você...') listando a rotina cheia da espectadora",
+    "structure": [
+      "hook de identificação (0-8 s)",
+      "virada: 'não é falta de X, é Y' (8-12 s)",
+      "mecanismo científico em linguagem simples, com 1 termo técnico definido em card (12-30 s)",
+      "consequências que ela sente: 3-4 sintomas em sequência rápida (30-40 s)",
+      "autoridade: o que a ciência/área estuda (40-45 s)",
+      "como a especialista trabalha: avaliação, acompanhamento, olhar integrativo (45-65 s)",
+      "callback ao hook + protocolo personalizado (65-72 s)"
+    ],
+    "sentence_style": "frases curtas, 2ª pessoa, verbos concretos; um conceito por frase",
+    "cta": "implícito: 'um protocolo personalizado para você' + volta ao problema do hook"
+  },
+
+  "sfx": {
+    "events_per_minute": 78,
+    "grammar": [
+      { "on": "corte de bloco / troca de cenário", "sound": "impact/thump grave", "dur_s": 0.1 },
+      { "on": "entrada de card ou nota de papel", "sound": "tap/pop", "dur_s": 0.06 },
+      { "on": "abertura", "sound": "swell", "dur_s": 0.45 }
+    ],
+    "bed": "voz contínua (89% do tempo com som), sem silêncio maior que 0,6 s"
+  },
+
+  "confidence": {
+    "pacing": "high", "palette": "high", "typography": "medium",
+    "captions": "high", "layout": "high", "motion": "medium",
+    "audio": "medium", "script_formula": "medium", "sfx": "low"
+  },
+
+  "renderer_hints": {
+    "preferred": "remotion",
+    "remotion_notes": "legenda karaokê como componente com caixa roxa por palavra; cards de papel como PNG com push-in; transição de papel rasgado como overlay alpha",
+    "ffmpeg_notes": "o projeto edicaovideo já tem legenda karaokê (src/captions.js) e fonte Poppins Bold em fonts/: reaproveitar"
+  }
+}
