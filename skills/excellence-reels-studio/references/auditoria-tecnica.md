@@ -1,76 +1,107 @@
-# Auditoria técnica: o que a skill realmente executa
+# Auditoria técnica: o que a skill realmente executa (v5)
 
-Data: 2026-12-03. Ambiente do teste: sessão na nuvem do Claude Code (Linux, ffmpeg 6 com
-libass/libx264, Python 3, Node 22). Vídeo de teste: o Reel do NAD+ enviado pela Dra. Carol
-(.mov, 576×1024, 73,8 s, já editado e com legenda própria).
+Data: 2026-12-03. Ambiente: sessão na nuvem do Claude Code (Linux, ffmpeg 6, Python 3.13,
+Node 22, Chromium do Playwright). Repositório: `caroluchoabernardes-code/edicaovideo`, branch
+`claude/install-reverse-video-skill-d5vqz9`.
 
-## Resumo
+Critério: **documentação não conta como implementação.** Uma função só é "implementada" se existe
+código que a executa; só é "testada" se há teste automatizado em `tests/` (ou execução registrada
+com evidência) que passou nesta data.
 
-Até a v3, a skill **planejava** a edição (roteiro, storyboard, instruções). A partir da v4 ela
-tem um **motor que produz o vídeo**:
+Legenda: ✅ implementada e testada · 🟡 implementada, sem teste automatizado · 🔌 depende de
+integração externa · 👤 depende de pessoa · ⛔ não implementada · 📄 só documentação
 
-| Peça | O que faz |
+## 1. Suíte de testes
+
+`bash tests/rodar.sh` → **28 testes, 28 passaram** (cerca de 40 s). Cobertura:
+
+| Grupo | O que prova |
 |---|---|
-| `motor/montar.py` | Lê um projeto em JSON e renderiza o MP4 final ou uma prévia. Corta pausas, aplica zoom, legenda por palavra, camadas, textos animados, cor, limpeza e nivelamento de áudio, trilha com ducking e efeitos sonoros |
-| `motor/graficos.py` | Gera grafismos animados com transparência (barra que se divide, contador, tipografia cinética, checklist, card de encerramento), efeitos sonoros próprios e uma trilha sintética de teste |
-| `motor/qc.py` | Controle de qualidade automático: resolução, fps, taxa de bits, volume, picos, pausas, tela preta, plano parado, imagens repetidas, área segura, tamanho da legenda e ortografia. Gera relatório e folha de contato |
-| Motor do repositório `edicaovideo` (`src/editor.js`) | Edição automática de ponta a ponta: transcrição, tom, legendas, zoom, luz, música e MP4. Usado pelo painel no Mac |
+| Estrutura (7) | SKILL.md válido; todo caminho citado existe; 4 módulos de perfil; regras-chave (CRM-GO 9372, preço do Excellence Health, "Medicina Integrativa"); códigos da biblioteca únicos; modelo com os 10 entregáveis; nenhuma logo não aprovada em `marcas-oficiais/` |
+| Motor de produção (6) | Render real de vídeo sintético: corte de pausas, legenda por palavra, texto animado, camada com alfa, efeito sonoro, nivelamento de volume, prévia 540×960, final 1080×1920 30 fps, QC com relatório e folha de contato, alteração pontual |
+| Análise de referência (4) | Detecta os cortes exatos de um vídeo com 4 planos conhecidos; ritmo, cortes nos 3 s iniciais, gancho verbal; gera gancho, folhas, diagnóstico e pacote; erro claro para arquivo inexistente |
+| Compliance (7) | Reprova promessa, prazo, garantia, marca de medicamento, preço do Excellence Health, especialidade/RQE; alerta CRM ausente, medicamento sem prescrição, nutricionista prescrevendo; não reprova linha que proíbe o termo; o roteiro aprovado do Reel 001 passa |
+| Biblioteca de técnicas (3) | Propor, aprovar, gerar o índice; bloqueia nome duplicado e perfil inexistente; acusa código inválido, técnica não aprovada, excesso por grupo F-J e fórmula repetida nos últimos 3 projetos |
+| Documentos (1) | PDF do pacote e PDF de teleprompter (letra grande, frase por linha) |
 
-## Classificação das 14 funções
+Também passam os testes do motor do edicaovideo (`npm test`: triagem e edição).
 
-Legenda: ✅ implementada e testada · 🟡 implementada, mas não testada · 🔌 dependente de
-integração externa · ⛔ ainda não implementada
+## 2. Pipeline de referência → Reel (o que você pediu)
 
-| # | Função | Situação | Evidência e limites |
+| Etapa | Situação | Quem faz | Evidência e limites |
 |---|---|---|---|
-| 1 | Receber e analisar vídeos brutos | ✅ | ffprobe + scripts do reverse-video (cenas, quadros, áudio, movimento) rodados no vídeo do NAD+. Também lê arquivos do Google Drive pelo conector |
-| 2 | Transcrever a fala com marcação temporal | 🔌 | Código pronto (`src/transcribe.js`, Whisper local, palavra por palavra), mas o modelo é baixado de huggingface.co, **bloqueado nesta nuvem**. No Mac funciona (o modelo é baixado uma vez e fica guardado). Na nuvem, basta liberar huggingface.co na rede do ambiente (gratuito). Sem custo de API |
-| 3 | Identificar e remover pausas | ✅ | `cortar_pausas` no montar.py: o bruto de 73,8 s virou 65,4 s (8,4 s de pausa removidos em 10 cortes) e o QC confirmou nenhuma pausa morta acima de 0,7 s. Hesitações faladas ("é...", "né") só saem com a transcrição (item 2) |
-| 4 | Cortes automáticos | ✅ / 🟡 | Corte por silêncio testado. Corte e reordenação por lista de trechos (`trechos` com tempos do bruto) estão implementados, mas **a reordenação não foi testada**. Escolher a melhor tomada depende da transcrição e da análise do Claude |
-| 5 | Zooms e reenquadramentos | ✅ / ⛔ | Testados: punch-in alternado por trecho (100-104% e 112-114%), zoom progressivo e horizontal para 9:16 com fundo desfocado. ⛔ Reenquadramento que segue o rosto: o enquadramento é fixo (`foco_y`) |
-| 6 | Gerar e sincronizar legendas | ✅ / 🔌 | Testado: legenda por palavra (karaokê), destaque de palavras-chave, grupos de 3, maiúsculas, posição na área segura e remapeamento dos tempos depois dos cortes. Neste teste os tempos foram sintéticos; a sincronia com a fala real depende do item 2 |
-| 7 | Inserir imagens e vídeos complementares | ✅ / 🔌 | Testado: camadas de imagem e vídeo com transparência, tempo, posição, tamanho e fade (infográficos sobre o vídeo do NAD+). 🔌 O b-roll em si vem de gravação própria, banco gratuito ou IA |
-| 8 | Criar animações e infográficos | ✅ / 🔌 | ✅ 2D: barra que se divide, contador, tipografia cinética, checklist 1-2-3, card, comparação A×B. 🔌 3D anatômico e cenas realistas: geração por IA (Higgsfield ou Kairogen, já conectados; consomem créditos) ou Blender. Nada disso foi testado nesta auditoria |
-| 9 | Inserir efeitos sonoros e trilhas | ✅ / 🔌 | ✅ Efeitos próprios sem direitos de terceiros (whoosh, impacto, pop, riser, tique) posicionados no tempo; trilha com ducking testada (com trilha sintética). 🔌 Música de verdade precisa vir de biblioteca licenciada gratuita (YouTube Audio Library ou Pixabay Music) ou do áudio do próprio Instagram |
-| 10 | Melhorar a qualidade do áudio | ✅ | Passa-alta + redução de ruído (afftdn) + nivelamento EBU R128 + limitador. Medido: −14,7 LUFS e pico de −2,1 dBTP (meta: −14 ± 1 LUFS e ≤ −1 dBTP). Isolamento de voz por IA em áudio muito ruim: não implementado (raramente necessário com lapela) |
-| 11 | Corrigir iluminação e cores | ✅ / ⛔ | Contraste, saturação, gama, brilho e aquecimento aplicados e testados. O motor do edicaovideo mede o brilho e corrige vídeo escuro sozinho (testado: brilho 95). ⛔ Balanço de branco automático e LUTs de cinema: o filtro existe no ffmpeg, mas faltam os arquivos de LUT |
-| 12 | Renderizar e exportar MP4 | ✅ | 1080×1920, 30 fps, H.264 high, 11,9 Mbps, AAC 192k/48 kHz, faststart. Medido nesta nuvem: cerca de 2 min para 65 s de vídeo |
-| 13 | Gerar prévia para aprovação | ✅ | `--previa`: 540×960 com marca "PRÉVIA" (cerca de 1 min 20 s). Para pauta sem gravação: animatic com cartões de plano (ver Reel 001 v2) |
-| 14 | Alterações pontuais sem reconstruir o projeto | ✅ | O projeto inteiro é um JSON. Teste: trocar só o texto do gancho e renderizar de novo, sem refazer nada à mão (cerca de 2 min). O render é sempre do vídeo inteiro, não incremental |
+| Receber link do Instagram | 🔌 | máquina | yt-dlp instalado e instagram.com liberado, mas **o Instagram redireciona para login** quando o acesso é anônimo a partir desta nuvem (testado agora). Na prática: **envie o arquivo do vídeo** (baixado no celular) ou suba no Drive. TikTok e YouTube: não testados |
+| Receber vídeo (arquivo/Drive) | ✅ | máquina | `referencia.py` com arquivo local; leitura do Drive pelo conector já usada nesta sessão |
+| Medir ritmo, cortes, planos, gancho, áudio, efeitos sonoros | ✅ | máquina | `motor/referencia.py` (scripts de análise MIT incluídos em `motor/analise/`) |
+| Transcrever a fala da referência | 🔌 | máquina | Whisper local do edicaovideo; **huggingface.co bloqueado nesta nuvem** (testado agora). No Mac funciona. Sem isso: transcrição manual ouvindo o vídeo |
+| Diagnóstico (gancho, narrativa, retenção, enquadramentos, grafismos, humor, autoridade, CTA) | 🟡 | Claude | Leitura visual dos quadros e folhas que a máquina prepara. Estrutura obrigatória na seção 1 de `templates/pacote-referencia.md`. Não há teste automático de qualidade de interpretação |
+| Proposta de adaptação, roteiro, storyboard, guia, mapa de edição, prompts, legenda e CTA | 🟡 | Claude | Modelo dos 10 entregáveis + módulos de perfil + biblioteca. Validado na prática com o Reel 001 (tema, não referência) |
+| Teleprompter e guia em PDF | ✅ | máquina | `motor/documento.py` |
+| Compliance do texto | ✅ | máquina + 👤 | `motor/compliance.py` pega o que é detectável por texto; a revisão humana continua obrigatória |
+| Variedade (não repetir fórmula) | ✅ | máquina | `motor/tecnicas.py repeticao` |
+| Incorporar técnica aprovada à biblioteca | ✅ | máquina + 👤 | `tecnicas.py propor` → sua aprovação → `tecnicas.py aprovar`. A biblioteca começa vazia: as técnicas nascem das suas referências |
+| Aprovação do pacote | 👤 | Dra. Carol | Sempre. Nada é gravado, renderizado ou publicado antes |
+| Gravação | 👤 | Dr. Fernando / equipe | Guia por cenário |
+| Gerar b-roll, imagens e animações 3D por IA | 🔌 | máquina, com créditos | Higgsfield e Kairogen conectados nesta conta; **não testados nesta auditoria**; consomem créditos (só com seu OK) |
+| Montagem, legendas, grafismos 2D, sons, cor, áudio, MP4, prévia | ✅ | máquina | `motor/montar.py` + `graficos.py` (testes do grupo Motor) |
+| QC do vídeo | ✅ | máquina + 👤 | `motor/qc.py` + 13 itens de revisão crítica |
+| Publicação | 🔌 | máquina, só com OK | Metricool conectado; nunca usado sem autorização |
 
-Extras testados: QC automático (✅); motor do edicaovideo de ponta a ponta com transcrição
-em cache (✅, 43 s para 73 s de vídeo).
+## 3. As 14 funções de produção (situação atual)
 
-## Onde roda
-
-| Etapa | Nuvem (esta sessão) | Mac da Dra. Carol |
+| # | Função | Situação |
 |---|---|---|
-| Análise, cortes, montagem, grafismos, áudio, cor, render, QC | ✅ | ✅ com Python 3, `pip install pillow pyspellchecker` e ffmpeg do Homebrew (`brew install ffmpeg`) |
-| Transcrição (Whisper local) | 🔌 precisa liberar huggingface.co | ✅ pelo painel do edicaovideo (`npm start`) |
-| Geração por IA (b-roll, 3D) | 🔌 conectores Higgsfield/Kairogen/Canva (créditos) | igual |
+| 1 | Receber e analisar vídeos brutos | ✅ |
+| 2 | Transcrever com marcação temporal | 🔌 (Mac ✅; nuvem precisa liberar huggingface.co) |
+| 3 | Identificar e remover pausas | ✅ |
+| 4 | Cortes automáticos | ✅ por silêncio · 🟡 reordenar por lista de trechos (implementado, sem teste) |
+| 5 | Zooms e reenquadramentos | ✅ zoom e punch-in · ⛔ reenquadramento que segue o rosto (a instalação da biblioteca de visão foi bloqueada pela permissão desta sessão) |
+| 6 | Legendas sincronizadas | ✅ com palavras e tempos · 🔌 sincronia com fala real depende do item 2 |
+| 7 | Inserir imagens e vídeos complementares | ✅ camadas · 🔌 origem do b-roll (gravação, banco gratuito ou IA) |
+| 8 | Animações e infográficos | ✅ 2D (barra, contador, tipografia cinética, checklist, card) · 🔌 3D por IA, não testado |
+| 9 | Efeitos sonoros e trilha | ✅ efeitos próprios e ducking · 🔌 música licenciada (biblioteca gratuita) |
+| 10 | Melhorar o áudio | ✅ |
+| 11 | Luz e cor | ✅ ajustes · ⛔ LUTs e balanço de branco automático |
+| 12 | Renderizar MP4 | ✅ |
+| 13 | Prévia para aprovação | ✅ |
+| 14 | Alterações pontuais | ✅ (render sempre do vídeo inteiro) |
 
-## Ferramentas e integrações (prioridade: o que já temos, sem assinatura nova)
+## 4. Ferramentas efetivamente integradas
 
-| Prioridade | Necessidade | Solução | Custo |
-|---|---|---|---|
-| 1 | Transcrição na nuvem | Liberar `huggingface.co` na rede do ambiente (Whisper local, sem API) | Grátis |
-| 2 | Música licenciada | YouTube Audio Library / Pixabay Music numa pasta `music/<tom>` do edicaovideo; ou trilha do próprio Instagram ao publicar | Grátis |
-| 3 | B-roll real | Gravação própria (prioridade) + Pexels/Pixabay vídeos | Grátis |
-| 4 | Recorte do apresentador (F1), remoção de fundo | Canva (conectado; Remove Background é recurso do Canva Pro) ou Higgsfield (conectado) | Plano que já existe; confirmar |
-| 5 | Animações 3D e cenas por IA (A, C2, D) | Higgsfield ou Kairogen (conectados). Avaliar o saldo de créditos antes | Créditos do plano atual |
-| 6 | Tracking e máscaras (F5, F6) | CapCut no celular ou desktop para o acabamento manual desses 2 recursos | Grátis (Pro opcional) |
-| 7 | LUTs de cor | Pacote gratuito de LUTs (.cube) aplicado pelo filtro lut3d | Grátis |
-| — | Publicação | Metricool (conectado), **só com o seu OK** em cada post | Plano atual |
+| Ferramenta | Estado | Uso |
+|---|---|---|
+| ffmpeg / ffprobe | ✅ em uso e testado | toda a análise e montagem |
+| Python (Pillow, pyspellchecker, numpy) | ✅ | grafismos, QC, ortografia |
+| Chromium (Playwright) | ✅ | PDFs |
+| yt-dlp | 🔌 | baixa vídeos; Instagram exige login a partir desta nuvem |
+| Google Drive (conector) | ✅ usado nesta sessão | receber brutos e referências, buscar arquivos de marca |
+| GitHub | ✅ | versionamento (push funcionando desde a reconexão) |
+| Motor edicaovideo (Node) | ✅ testes passam · 🔌 Whisper | edição automática e transcrição no Mac |
+| PubMed (conector) | ✅ usado no Reel 001 | referências científicas com DOI |
+| Higgsfield / Kairogen / Canva | 🔌 conectados, não testados aqui | IA de imagem/vídeo/3D, remoção de fundo (créditos) |
+| Metricool | 🔌 conectado, nunca usado | publicação só com OK |
+| Apify | 🔌 conectado, não testado | alternativa paga para baixar Reels do Instagram |
 
-Nenhuma assinatura nova é necessária para produzir Reels completos. As duas lacunas que
-mais pesam: **transcrição na nuvem** (resolve com a liberação de rede) e **música
-licenciada** (resolve com biblioteca gratuita).
+## 5. Versionamento e operação
 
-## O que ainda não está implementado
+- Versões em `CHANGELOG.md`; backups em ZIP por versão, nunca sobrescritos.
+- Cada Reel ou referência tem pasta própria em `projetos/` (pacote, análise, projeto de
+  montagem, QC, aprendizado).
+- A skill fica registrada em `.claude/skills/excellence-reels-studio` no repositório para carregar
+  sozinha em qualquer sessão do Claude Code aberta nele. **Ainda não verificado em uma sessão
+  nova** (só dá para confirmar abrindo uma).
+- Os scripts de análise estão dentro da skill; o plugin Reverse Any Video deixa de ser
+  obrigatório.
 
-1. Reenquadramento que segue o rosto (precisa de detecção facial: mediapipe/opencv).
-2. Remoção automática de hesitações faladas, que depende da transcrição.
-3. Máscaras animadas e tracking (F5, F6).
-4. Morph entre cenas (G5) e partículas flutuantes (G3).
-5. LUTs de cor.
-6. Render incremental (hoje a alteração pontual renderiza o vídeo inteiro de novo).
+## 6. O que ainda falta (em ordem de impacto)
+
+1. **Transcrição na nuvem:** liberar huggingface.co (grátis). Sem isso, sincronia fina e
+   gancho verbal de referências dependem do Mac ou de transcrição manual.
+2. **Baixar Reels do Instagram por link:** hoje exige enviar o arquivo. Alternativas: arquivo
+   pelo celular (grátis) ou Apify (pago, por uso).
+3. **Música licenciada** numa pasta da skill (YouTube Audio Library / Pixabay, grátis).
+4. **IA generativa testada de ponta a ponta** (um b-roll e uma animação 3D) com orçamento de
+   créditos aprovado.
+5. Reenquadramento que segue o rosto, LUTs, tracking e máscaras (F5, F6), morph (G5),
+   partículas (G3), render incremental.
+6. Teste automatizado do fluxo de reordenação de trechos (item 4).

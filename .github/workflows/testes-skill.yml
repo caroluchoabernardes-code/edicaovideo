@@ -1,0 +1,17 @@
+name: testes-skill-excellence-reels-studio
+on:
+  push:
+    paths: ['skills/excellence-reels-studio/**', '.github/workflows/testes-skill.yml']
+  workflow_dispatch:
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow pyspellchecker numpy
+      - name: Testes (PDF é pulado se não houver Playwright)
+        run: bash skills/excellence-reels-studio/tests/rodar.sh

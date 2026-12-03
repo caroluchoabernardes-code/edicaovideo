@@ -8,7 +8,8 @@ description: >
   perfil, aplica logo, paleta, tipografia, linguagem, legendas, ritmo, recursos visuais, CTA e
   encerramento, escolhe a modalidade e os recursos da biblioteca (grupos A-J) conforme a
   narrativa, gera prévia, renderiza o MP4 com o motor próprio (motor/) após aprovação e só
-  entrega depois do checklist obrigatório de qualidade.
+  entrega depois do checklist obrigatório de qualidade. Também faz engenharia reversa de Reels
+  de referência (links do Instagram, vídeos, roteiros) e entrega o pacote de 10 itens adaptado.
 ---
 
 # Excellence Reels Studio
@@ -38,11 +39,13 @@ Não desenvolver material para Prevent ou Educação sem pedido explícito.
 | `marcas-oficiais/` | **Somente** arquivos oficiais enviados pela Dra. Carol (logos, fontes, manuais). Nada da internet |
 | `modalidades/modalidades.md` | As 8 modalidades de Reel e quando usar cada uma |
 | `biblioteca-recursos/recursos.md` | Biblioteca de recursos (A animações científicas, B infográficos, C humor, D b-roll, E apps, F efeitos e composição, G motion design, H storytelling visual, I sound design, J ganchos visuais) e matriz de seleção |
-| `fluxos/` | `video-bruto.md` (quando chega gravação) e `tema.md` (quando chega só o tema) |
+| `fluxos/` | `referencia.md` (chegou uma referência), `video-bruto.md` (chegou gravação) e `tema.md` (chegou só o tema) |
 | `references/` | Padrão de edição, compliance em saúde, prompts de IA, **checklist de qualidade obrigatório**, **auditoria técnica** (o que o motor faz e o que depende de integração) |
 | `styles/` | Estilos extraídos de vídeos (ex.: NAD+). Referência de qualidade técnica, não template |
-| `templates/` | Briefing e modelo do pacote de entrega |
-| `motor/` | **Produção real:** `montar.py` (renderiza MP4 e prévia a partir de um projeto JSON), `graficos.py` (grafismos e sons), `qc.py` (controle de qualidade). Ver `motor/README.md` |
+| `templates/` | Briefing, modelo do pacote de entrega e `pacote-referencia.md` (os 10 entregáveis) |
+| `biblioteca-recursos/tecnicas.md` | Técnicas aprendidas com referências (geradas por `motor/tecnicas.py`; só as aprovadas entram em roteiros) |
+| `tests/` | Testes automatizados (`bash tests/rodar.sh`): rodar depois de qualquer mudança no motor |
+| `motor/` | **Produção real:** `montar.py` (MP4 e prévia a partir de um projeto JSON), `graficos.py` (grafismos e sons), `qc.py` (QC do vídeo), `referencia.py` (engenharia reversa medida), `tecnicas.py` (biblioteca de técnicas e controle de repetição), `compliance.py` (verificação de texto), `documento.py` (PDF e teleprompter). Ver `motor/README.md` |
 | `projetos/` | Um diretório por Reel, com o pacote aprovado e o aprendizado |
 
 ## Como decidir (sempre nesta ordem)
@@ -50,15 +53,18 @@ Não desenvolver material para Prevent ou Educação sem pedido explícito.
 1. **Identificar o perfil.** Pelo pedido, por quem fala no vídeo ou pelo tema. Se ambíguo
    entre dois perfis, perguntar. Carregar o módulo em `perfis/`.
 2. **Identificar a entrada.**
+   - Referência (link, vídeo de outro perfil, roteiro de terceiros) → `fluxos/referencia.md`.
    - Vídeo bruto → `fluxos/video-bruto.md` (não pedir roteiro escrito).
    - Só tema → `fluxos/tema.md` (escrever o roteiro completo).
 3. **Escolher a modalidade** em `modalidades/modalidades.md` conforme objetivo e público.
    Pode combinar duas (ex.: provocativo + científico).
-4. **Selecionar recursos** em `biblioteca-recursos/recursos.md` conforme o assunto de cada
-   trecho. Variar entre vídeos: consultar `projetos/` para não repetir a mesma fórmula.
+4. **Selecionar recursos** em `biblioteca-recursos/recursos.md` e técnicas aprovadas em
+   `biblioteca-recursos/tecnicas.md` conforme o assunto de cada trecho. Conferir variedade com
+   `python3 motor/tecnicas.py repeticao <códigos>`.
 5. **Aplicar a identidade** do módulo do perfil: logo, cores, fontes, legenda, CTA e
    encerramento.
-6. **Montar o pacote** (`templates/roteiro-storyboard.md`) **com prévia em vídeo**
+6. **Montar o pacote** (`templates/pacote-referencia.md` ou `templates/roteiro-storyboard.md`),
+   passar `motor/compliance.py` sem FALHA, **com prévia em vídeo**
    (`motor/montar.py --previa`; animatic quando ainda não há gravação) e **parar para
    aprovação**.
 7. **Produzir** só depois do OK: `motor/montar.py` gera o MP4 final.

@@ -73,3 +73,15 @@ o módulo do perfil. Logo só entra com `--logo`, e somente um arquivo de `marca
 Veja `references/auditoria-tecnica.md`. Ainda não há: reenquadramento que segue o rosto,
 tracking, máscaras animadas, LUTs e render incremental. A transcrição depende do Whisper
 (no Mac, ou na nuvem com huggingface.co liberado).
+
+## Novos na v5
+
+| Arquivo | Para quê |
+|---|---|
+| `referencia.py` | Engenharia reversa medida de um Reel de referência (ver `fluxos/referencia.md`) |
+| `analise/` | Scripts de análise (origem Reverse Any Video, MIT) usados pelo `referencia.py` |
+| `tecnicas.py` | Biblioteca de técnicas aprovadas e controle de repetição |
+| `compliance.py` | Verificação automática de compliance em roteiros e pacotes |
+| `documento.py` | PDF de pacotes e de teleprompter |
+
+Testes: `bash tests/rodar.sh` (rodar depois de qualquer mudança no motor).

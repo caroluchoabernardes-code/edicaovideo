@@ -5,3 +5,7 @@ projetos/*/previa/recursos/
 !**/saida/*-PREVIA.mp4
 **/*-qc/
 __pycache__/
+# análise de referências: mídia de terceiros fica fora do git (só o diagnóstico e as métricas entram)
+projetos/*/analise/*
+!projetos/*/analise/diagnostico-automatico.md
+!projetos/*/analise/metricas.json

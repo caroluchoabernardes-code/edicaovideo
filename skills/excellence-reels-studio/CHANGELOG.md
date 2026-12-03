@@ -2,6 +2,18 @@
 
 Cada versão tem um backup ZIP próprio. **Nenhum backup anterior é sobrescrito.**
 
+## v5 (2026-12-03): estrutura operacional para referências, validada por testes
+- `fluxos/referencia.md` + `templates/pacote-referencia.md`: referência → 10 entregáveis.
+- `motor/referencia.py`: engenharia reversa medida (cortes, ritmo, gancho, áudio, efeitos,
+  fala) com scripts de análise MIT incluídos em `motor/analise/` (plugin deixa de ser obrigatório).
+- `motor/tecnicas.py` + `biblioteca-recursos/tecnicas.json|md`: biblioteca permanente de técnicas
+  (propor → aprovar) e controle de repetição/limites por grupo.
+- `motor/compliance.py`: verificação automática de texto (CFM/CFN e regras do ecossistema).
+- `motor/documento.py`: PDF dos pacotes e teleprompter.
+- `tests/`: 28 testes automatizados (estrutura, motor, análise, compliance, técnicas, PDFs).
+- Skill registrada em `.claude/skills/` no repositório.
+- `references/auditoria-tecnica.md` reescrita (v5).
+
 ## v4 (2026-12-03): produção real de vídeo
 
 **Aprovado pela Dra. Carol:** estrutura central da v3.
