@@ -76,8 +76,22 @@ Não desenvolver material para Prevent ou Educação sem pedido explícito.
 7. **Produzir** só depois do OK: `motor/montar.py` gera o MP4 final.
 8. **Controle de qualidade obrigatório:** `motor/qc.py` + revisão dos 13 itens de
    `references/checklist-qualidade.md`. Vídeo sem QC aprovado não é entregue como final.
-9. **Registrar o aprendizado** em `projetos/<n>/aprendizado.md` (o que foi aprovado,
-   ajustado e, quando houver, o desempenho).
+9. **Registrar o aprendizado** só quando virar técnica nova ou regra (biblioteca de técnicas).
+
+## Dois fluxos: produção cotidiana × desenvolvimento da skill
+
+**Produção (padrão quando chega material bruto ou roteiro):** usar a skill, editar, renderizar e
+entregar o MP4 final (SendUserFile). Trabalhar em `producao/` (fora do git). **Sem** commit,
+PDF, relatório, backup ZIP, arquivamento de sessão ou sessão de teste por vídeo. Compliance e QC
+continuam (são locais e gratuitos), mas sem gerar documentos. Só recursos locais e gratuitos
+(`motor/`); Higgsfield, Kairogen, Canva, Apify ou qualquer ferramenta com crédito **só depois de
+mostrar custo e justificativa e receber OK**. Parar para aprovação antes do render só quando o
+pedido for roteiro novo ou referência (pacote); vídeo bruto da própria Dra. Carol/Dr. Fernando
+vai direto para edição e entrega, com ajustes depois se ela pedir.
+
+**Desenvolvimento (só quando ela pedir melhoria na skill ou aprovar técnica):** código, testes,
+CHANGELOG, commit e push na branch; nova versão e backup só em mudança de versão. O GitHub guarda
+a skill e a biblioteca de técnicas aprovadas, nunca as produções.
 
 ## Regras de marca (inegociáveis)
 

@@ -9,3 +9,5 @@ __pycache__/
 projetos/*/analise/*
 !projetos/*/analise/diagnostico-automatico.md
 !projetos/*/analise/metricas.json
+# produção cotidiana: nunca vai para o git
+producao/
