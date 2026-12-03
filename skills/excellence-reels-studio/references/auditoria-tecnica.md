@@ -26,6 +26,10 @@ integração externa · 👤 depende de pessoa · ⛔ não implementada · 📄 
 
 Também passam os testes do motor do edicaovideo (`npm test`: triagem e edição).
 
+**Integração contínua (GitHub Actions):** a cada envio que mexe na skill, o GitHub roda a suíte num
+servidor limpo. Primeira execução em 2026-12-03: 27 passaram e 1 foi pulado (PDF, sem Chromium no
+servidor), o que prova que a skill funciona fora desta sessão.
+
 ## 2. Pipeline de referência → Reel (o que você pediu)
 
 | Etapa | Situação | Quem faz | Evidência e limites |
