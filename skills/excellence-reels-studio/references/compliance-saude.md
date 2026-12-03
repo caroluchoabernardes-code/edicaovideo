@@ -16,7 +16,7 @@ leitura das normas vigentes do CFM e do CFN; em caso de dúvida, sinalizar e nã
 ## Peças com médico (Dr. Fernando, LigDoctor, Excellence Health)
 
 - Nome do médico e CRM na peça. Dr. Fernando: "CRM-GO 9372". Não citar RQE nem anunciar especialidade sem confirmação documental.
-  - Assinatura aprovada para o Dr. Fernando: "Dr. Fernando Bernardes · Médico · CRM-GO 9372" ou "Direção médica". Não usar "Medicina Integrativa" sob o nome (encontrado na arte do Score de Saúde em 2026-12-03; a Dra. Carol vai corrigir o site).
+  - Assinatura recomendada para o Dr. Fernando (até decisão em contrário): "Dr. Fernando Bernardes · Médico · CRM-GO 9372" ou "Direção médica". Não usar "Medicina Integrativa" sob o nome (encontrado na arte do Score de Saúde em 2026-12-03; a Dra. Carol vai corrigir o site).
 - Caráter educativo; sem promessa de resultado, sem garantia, sem prazo.
 - Sem antes e depois de pacientes; sem depoimento com resultado clínico.
 - Medicamentos: princípio ativo, nunca marca comercial como chamariz; sempre associar a
