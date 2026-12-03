@@ -41,7 +41,7 @@ cache (caso do GitHub Actions); os demais rodam em qualquer máquina.
 | Cor profissional e biblioteca de LUTs | ✅ | 7 LUTs próprias (`biblioteca-recursos/luts/`, sem direitos de terceiros), balanço de branco automático, vibração. Comparativo visual gerado |
 | SFX e música com licença comercial | ✅ SFX · ⛔ música | 16 efeitos sonoros **sintetizados pelo motor** (sem direitos de terceiros). **Não há música licenciada na skill**: ver seção 5 |
 | Validação Higgsfield / Kairogen | ✅ consulta · sem geração | ver seção 3 |
-| Auto-carregamento da skill em sessão nova | ver seção 4 | |
+| Auto-carregamento da skill em sessão nova | ✅ | testado numa sessão nova (seção 4) |
 | Logos oficiais | 👤 | `marcas-oficiais/` continua **sem nenhuma logo aprovada**. Nada foi baixado, recriado ou substituído; encerramentos seguem em tipografia |
 
 ## 3. Higgsfield e Kairogen (somente consultas que não gastam crédito)
@@ -58,11 +58,13 @@ Conclusão: Higgsfield está pronto para b-roll e animação por IA (cada geraç
 orçamento). Kairogen hoje **não gera vídeo** nesta conta (plano + saldo zero). Nenhuma geração foi
 feita.
 
-## 4. Auto-carregamento em sessão nova
+## 4. Auto-carregamento em sessão nova ✅
 
-A skill está em `.claude/skills/excellence-reels-studio` (link para `skills/excellence-reels-studio`)
-nesta branch. Resultado do teste numa sessão nova: ver `CHANGELOG.md` (v6) e o relatório da
-conversa; o teste depende de a sessão nova abrir esta branch.
+Testado em 2026-12-03 abrindo uma **sessão nova do Claude Code** nesta branch (sem nenhuma
+instrução sobre a skill): a skill apareceu na lista de skills com a descrição da v6, carregou pela
+ferramenta Skill (primeira seção "# Excellence Reels Studio") e `.claude/skills/` mostrou o link
+para `skills/excellence-reels-studio`. Na integração contínua (GitHub Actions), o commit v6 rodou
+54 testes: todos passaram, 3 pulados (PDF e modelos de IA locais, ausentes no servidor).
 
 ## 5. Bloqueios reais
 
