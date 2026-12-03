@@ -10,3 +10,9 @@ As logos atualizadas (Excellence Medical, Excellence Health, Score de Saúde e p
 conversas do ChatGPT da Dra. Carol. O link compartilhado não abre nesta sessão na nuvem
 (chatgpt.com fora da rede liberada). Aguardando os arquivos PNG/SVG enviados diretamente ou
 colocados no Google Drive.
+
+## Identidade atual encontrada no site (2026-12-03)
+Fonte: excellencemedical.netlify.app. Nome em uso: **Excellence Medical Health**, assinatura
+"Gestão contínua da saúde", símbolo "X" dourado e prateado. No site só há uma ilustração de
+ícone de app (fundo creme e sombra embutidos), não um arquivo de logo. **Aguardando aprovação
+e o arquivo original (PNG transparente ou SVG).** Nada incorporado.
