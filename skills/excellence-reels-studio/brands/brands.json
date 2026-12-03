@@ -1,0 +1,103 @@
+{
+  "versao": 1,
+  "atualizado_em": "2026-12-03",
+  "legenda_status": {
+    "confirmado": "informado pela Dra. Carol ou lido de material oficial; pode usar",
+    "encontrado_a_confirmar": "achado em arquivos/projetos, mas ainda sem validação; usar só com aviso",
+    "pendente": "nada localizado; usar o neutro do sistema e pedir o material"
+  },
+
+  "neutro_sistema": {
+    "uso": "quando a marca não tiver identidade confirmada",
+    "cores": { "fundo_escuro": "#111418", "texto": "#FFFFFF", "destaque": "#FFFFFF", "apoio": "#9AA3AE" },
+    "fontes": { "titulo": "DM Sans Bold", "legenda": "DM Sans Bold" }
+  },
+
+  "perfis": {
+    "excellence-health": {
+      "nome": "Excellence Health",
+      "status_identidade": "confirmado",
+      "posicionamento": "programa online de acompanhamento médico (Dr. Fernando) e nutricional (Dra. Carol) com app de monitoramento, para todo o Brasil",
+      "publico": "mulheres de renda mais alta que querem emagrecer sem perder músculo, ter energia e dormir bem",
+      "cores": {
+        "azul_marinho": { "hex": "#1C2A4A", "status": "confirmado", "uso": "fundos, cards, base dos infográficos" },
+        "dourado": { "hex": "#C4A060", "status": "confirmado", "uso": "destaque de palavra-chave, linhas, números" },
+        "creme": { "hex": "#F7F2E8", "status": "confirmado", "uso": "fundos claros, texto sobre azul" },
+        "branco": { "hex": "#FFFFFF", "status": "confirmado", "uso": "complementar, legenda sobre vídeo" },
+        "navy_profundo": { "hex": "#071828", "status": "encontrado_a_confirmar", "fonte": "NutriAIExcellence/ligdoctor/index.html (--navy)" },
+        "dourado_claro": { "hex": "#D4B47A", "status": "encontrado_a_confirmar", "fonte": "NutriAIExcellence/ligdoctor/index.html (--gold-light)" }
+      },
+      "fontes": {
+        "titulo": { "nome": "Cormorant Garamond", "status": "encontrado_a_confirmar", "fonte": "NutriAIExcellence/ligdoctor/index.html (--serif)" },
+        "texto_legenda": { "nome": "DM Sans", "status": "encontrado_a_confirmar", "fonte": "NutriAIExcellence/ligdoctor/index.html (--sans)" }
+      },
+      "logo": {
+        "status": "encontrado_a_confirmar",
+        "arquivos_drive": [
+          { "titulo": "LOGO EXCELLENCE 2022.pdf", "id": "1gkYIP6zlVtt0z20u3n8IcJQ-5MBmck26" },
+          { "titulo": "LOGO EXCELLENCE 2022.ai", "id": "1jt14Bpq0hKlDH4w3mFsq8mTeaIMj9b3B" }
+        ],
+        "observacao": "Arquivo de 2022 da Excellence (clínica). Confirmar se é o logo atual da Excellence Health e exportar PNG transparente (branco e colorido)."
+      },
+      "estilo_legenda": "DM Sans Bold, branca, frase em minúsculas com inicial maiúscula; palavra-chave em caixa dourada #C4A060 com texto #1C2A4A",
+      "tom": "autoridade sem arrogância, premium, acolhedor, sem venda forçada",
+      "regras": ["preço nunca aparece em conteúdo público; só no WhatsApp", "sem antes e depois", "sem promessa de resultado"],
+      "cta_padrao": "convite para conhecer o acompanhamento (link na bio / mensagem no WhatsApp), sem preço"
+    },
+
+    "dr-fernando": {
+      "nome": "Dr. Fernando Bernardes",
+      "status_identidade": "pendente",
+      "temas": ["medicina", "saúde metabólica", "longevidade", "composição corporal"],
+      "voz": "médico que explica com clareza e segurança; frases curtas; usa analogias do dia a dia; não usa jargão sem traduzir; humor leve e pontual",
+      "credenciais_na_tela": { "status": "pendente", "necessario": "CRM-GO e RQE (se citar especialidade)" },
+      "identidade_visual": "sem material próprio localizado; quando o conteúdo leva ao Excellence Health, usar a paleta do Excellence Health",
+      "regras": ["normas de publicidade médica do CFM", "medicamentos só pelo princípio ativo", "reforçar que medicamento exige prescrição e acompanhamento"]
+    },
+
+    "dra-carol": {
+      "nome": "Dra. Maria Carolina Uchoa (@nutricaroluchoa)",
+      "status_identidade": "pendente",
+      "registro": "CRN-GO 20832",
+      "temas": ["nutrição integrativa", "microbiota intestinal", "emagrecimento", "saúde e performance feminina", "longevidade"],
+      "voz": "natural, firme, elegante e persuasiva; autoridade científica com conexão; sem clichês, sem promessa exagerada",
+      "referencia_visual": "Reel do NAD+ (styles/reel-explicativo-karaoke-roxo): legenda branca em caixa alta com destaque roxo #7200EC",
+      "regras": ["normas de publicidade do CFN", "nutricionista não prescreve nem aplica medicamentos ou injetáveis"]
+    },
+
+    "ligdoctor-nutri": {
+      "nome": "LigDoctor Nutri",
+      "status_identidade": "encontrado_a_confirmar",
+      "conceito": "o fim da dieta solitária",
+      "publico": "pessoas com rotina corrida que perdem o planejamento alimentar",
+      "logo": {
+        "status": "confirmado",
+        "arquivo_local": "brands/assets/ligdoctor-logo-branca.png",
+        "arquivos_drive": [
+          { "titulo": "LOGO LIGDOCTOR BRANCA.png", "id": "1yQYq8GGbL4z5xXXtMxh5d1LmP1B0n6j7" },
+          { "titulo": "LOGO LIGDOCTOR AZUL.pdf", "id": "1qqWpapo0zpZgbrTj4fll_p6Oah2xRaOB" },
+          { "titulo": "LOGO FINAL LIGDOCTOR - Lig.eps", "id": "1_vn_GSyWafrrnJdvs43qKM1rz7VdPBkp" }
+        ]
+      },
+      "cores": {
+        "laranja_logo": { "hex": "#F25430", "status": "encontrado_a_confirmar", "fonte": "amostrado do ponto do logo LOGO LIGDOCTOR BRANCA.png" },
+        "conflito": "A landing page LigDoctor Nutri (NutriAIExcellence/ligdoctor/index.html) usa a paleta azul-marinho/dourado/creme, a mesma do Excellence Health. Decidir qual é a identidade oficial antes de produzir."
+      }
+    },
+
+    "ligdoctor-prevent": {
+      "nome": "LigDoctor Prevent",
+      "status_identidade": "pendente",
+      "conceito": "saúde familiar multidisciplinar (médico 24h, nutricionista, psicóloga), planos de 1 a 4 pessoas, programa de embaixadores",
+      "logo": { "status": "pendente", "observacao": "usar o logo LigDoctor apenas se confirmado que o Prevent não tem logo próprio" },
+      "regras": ["compliance CFM obrigatório em peças corporativas (NR-01/SST)"]
+    },
+
+    "excellence-educacao": {
+      "nome": "Excellence Educação",
+      "status_identidade": "pendente",
+      "temas": ["conteúdo científico e educacional"],
+      "observacao": "nenhum material localizado no Drive ou nos projetos"
+    }
+  }
+}
