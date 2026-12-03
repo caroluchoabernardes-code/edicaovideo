@@ -1,5 +1,9 @@
 # Biblioteca de recursos visuais
 
+Grupos: A animações científicas · B infográficos · C humor e montagens · D b-roll ·
+E aplicativos · F efeitos e composição · G motion design · H storytelling visual ·
+I sound design · J ganchos visuais.
+
 O Claude escolhe os recursos **por trecho do roteiro**, conforme assunto, público e
 objetivo, e varia entre vídeos. Cada recurso tem código para ser citado no storyboard
 (ex.: "A3 + B1").
@@ -73,17 +77,89 @@ Prioridade: material próprio > banco licenciado > IA (ver `references/prompts-i
 Regras: gravar telas reais com perfil de demonstração; nunca dados de paciente; telas
 atualizadas.
 
+## Regra de uso dos grupos F a J
+
+Estes recursos **não são enfeite**. Cada um entra só se responder "sim" a uma destas
+perguntas: ajuda a entender? ajuda a lembrar? segura a atenção num ponto onde ela cairia?
+Limites por vídeo de 30-55 s: no máximo 2 recursos F, 3 de G (sem contar a legenda), 1
+dramatização H, 1 gancho J. Registrar no storyboard o porquê de cada escolha.
+
+## F. Efeitos visuais e composição
+
+| Código | Recurso | Quando usar | Como produzir | Situação no motor |
+|---|---|---|---|---|
+| F1 | Recorte do apresentador (fundo trocado ou texto atrás da pessoa) | dar profundidade; texto "atrás" do Dr. Fernando no gancho | remoção de fundo por IA (Canva/Higgsfield) e camada no montar.py | depende de integração |
+| F2 | Colagem animada (recortes, fita, papel, setas) | listar mitos, comparar ideias | PNG com transparência como camada + animação de entrada | camada pronta; arte a produzir |
+| F3 | Sobreposição de elementos (ícones, órgãos, números ao lado do rosto) | ilustrar o que está sendo dito | camadas com posição e tempo no projeto JSON | implementado |
+| F4 | Objeto em movimento atravessando a cena | transição com sentido (prato passa, vira infográfico) | clipe com alfa + camada | implementado (precisa do clipe) |
+| F5 | Máscara / revelação (wipe pelo contorno, círculo que abre) | revelar dado ou cena | máscara animada no ffmpeg ou no editor | não implementado |
+| F6 | Tracking (elemento preso a mão, objeto ou rosto) | rótulo seguindo o objeto | rastreamento de movimento (CapCut, After Effects, Runway) | depende de integração |
+| F7 | Interação apresentador × grafismo (ele "empurra", aponta, segura o gráfico) | momento de virada, humor | gravar o gesto sabendo o tempo do grafismo + camada sincronizada | implementado se o gesto for gravado no tempo certo |
+
+## G. Motion design
+
+| Código | Recurso | Quando usar | Situação no motor |
+|---|---|---|---|
+| G1 | Tipografia cinética (palavras entrando no ritmo da fala) | gancho, frase-tese, fechamento | implementado (`graficos.py cinetico`) |
+| G2 | Gráficos tridimensionais (barras/órgãos 3D girando) | dado central, anatomia | depende de integração (Blender/IA de vídeo) |
+| G3 | Elementos flutuantes (partículas, ícones em parallax) | respiro elegante, institucional | não implementado (só via clipe externo) |
+| G4 | Animação de números (contador, barra que cresce, divisão) | dado de impacto | implementado (`graficos.py contador`, `barra`) |
+| G5 | Transição contextualizada (o elemento da cena vira a próxima cena) | trocar de assunto sem corte seco | parcial: corte e fusão sim; morph não |
+| G6 | Checklist/lista animada | passos práticos | implementado (`graficos.py checklist`) |
+
+## H. Storytelling visual
+
+| Código | Recurso | Quando usar |
+|---|---|---|
+| H1 | Pequena dramatização (5-8 s) encenada pelo próprio apresentador ou equipe | mostrar a situação que o público vive |
+| H2 | Situação cotidiana reconhecível (balança no banheiro, provador, escada) | identificação imediata |
+| H3 | Metáfora visual (casa sem tijolos = corpo sem músculo; tanque de combustível = glicogênio) | explicar mecanismo sem jargão |
+| H4 | Contraste (dois caminhos lado a lado, antes da decisão × depois da decisão; nunca antes/depois de corpo) | escolha, consequência |
+| H5 | Quebra de expectativa (a cena parece ir para um lado e vira) | gancho e virada no meio |
+
+Regras: sem antes e depois de corpo, sem paciente real, sem atuação que ridicularize
+alguém. Dramatização precisa de quem atua e de autorização de imagem.
+
+## I. Sound design
+
+| Código | Recurso | Uso | Situação no motor |
+|---|---|---|---|
+| I1 | Impacto grave | gancho, palavra-tese, número | implementado (`graficos.py sfx` → impacto.wav) |
+| I2 | Whoosh | troca de cena, entrada de grafismo | implementado |
+| I3 | Pop / tique | legenda de destaque, item de checklist | implementado |
+| I4 | Riser (subida) | antes da virada ou da revelação | implementado |
+| I5 | Ambiência (rua, academia, cozinha, consultório) | b-roll e dramatização | depende de biblioteca licenciada |
+| I6 | Trilha com ducking (abaixa quando há fala) | o vídeo todo | implementado (precisa da música licenciada) |
+| I7 | Pausa estratégica (0,3-0,6 s de silêncio total) | antes da frase mais importante | implementado (trecho de silêncio no projeto) |
+| I8 | Sincronia audiovisual (corte e grafismo na batida) | ritmo esportivo e provocativo | manual: tempos no projeto JSON |
+
+Regra: som sustenta, não compete. Voz sempre inteligível; efeitos −12 a −18 dB abaixo da
+voz; no máximo 1 efeito a cada 2-3 s.
+
+## J. Ganchos visuais (primeiros 1,5 s)
+
+| Código | Recurso | Exemplo |
+|---|---|---|
+| J1 | Elemento inesperado em quadro | objeto absurdo na mesa do consultório |
+| J2 | Movimento de câmera brusco (push-in, whip pan, dolly) | câmera avança até o rosto na primeira palavra |
+| J3 | Composição inusitada (plano de cima, câmera no chão, rosto muito perto) | Dr. Fernando visto de dentro da balança |
+| J4 | Texto que contradiz a imagem | imagem de balança comemorando + "isso pode ser uma má notícia" |
+| J5 | Ação já em andamento (começar no meio do gesto) | jogando a fita métrica na mesa |
+| J6 | Pergunta direta em tela cheia + olhar para a câmera | "Você perdeu peso ou perdeu músculo?" |
+
+Regra: o gancho precisa ser cumprido pelo vídeo (sem clickbait).
+
 ## Matriz de seleção rápida
 
 | Assunto | Recursos sugeridos |
 |---|---|
-| Emagrecimento com medicamentos | A4, A5, B1, B3, D1, D2, E4 |
-| Hipertrofia e treino | A2, B5, D1, C2 |
+| Emagrecimento com medicamentos | A4, A5, B1, B3, D1, D2, E4, H3, J6 |
+| Hipertrofia e treino | A2, B5, D1, C2, G4, I8 (estética esportiva) |
 | Composição corporal | B1, B2, B7, E4, D3 |
 | Metabolismo e hormônios | A1, A4, B4 |
 | Gordura abdominal | A3, B3, D1, D2 |
 | Microbiota e intestino | A6, B2, D2 |
 | Energia e cansaço | A7, D5, C1 |
-| Mitos de dieta | C3, C4, C5, B5 |
+| Mitos de dieta | C3, C4, C5, B5, F2, H5, J4 |
 | Assinatura do app | E1, E5, E6, D6, C1 |
 | Institucional | D4, D5, E4 |

@@ -10,9 +10,9 @@ energia e dormir bem.
 
 | Item | Definição | Status |
 |---|---|---|
-| Logo | Somente o arquivo oficial em `marcas-oficiais/excellence-health/` | **Aguardando aprovação**: existe "LOGO EXCELLENCE 2022" (PDF/AI) no seu Drive; só uso se você aprovar ou enviar o oficial |
+| Logo | Somente o arquivo oficial em `marcas-oficiais/excellence-health/` | **Sem arquivo.** Busca no Drive (2026-12-03) não achou logo do produto. "LOGO EXCELLENCE 2022" é da clínica Excellence Medical Group: **não usar aqui** sem decisão da Dra. Carol. Enquanto isso: nome "Excellence Health" em Cormorant Garamond, sem símbolo |
 | Paleta | Azul-marinho #1C2A4A · dourado #C4A060 · creme #F7F2E8 · branco | Confirmado |
-| Tipografia | Cormorant Garamond (títulos) + DM Sans (texto e legendas), como na landing page | A confirmar |
+| Tipografia | Cormorant Garamond (títulos) + DM Sans (texto e legendas), como na landing page | Em uso (arquivos em `motor/fontes/`); confirmar com o manual da marca, se existir |
 
 ## Linguagem e posicionamento
 

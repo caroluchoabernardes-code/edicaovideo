@@ -1,0 +1,7 @@
+# arquivos gerados (reproduzíveis pelos scripts)
+**/trabalho/
+projetos/*/previa/recursos/
+**/saida/*.mp4
+!**/saida/*-PREVIA.mp4
+**/*-qc/
+__pycache__/

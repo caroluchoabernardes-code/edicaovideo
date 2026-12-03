@@ -6,8 +6,9 @@ description: >
   Uchoa, LigDoctor Nutri e Excellence Health. Use quando pedirem Reel, roteiro, storyboard,
   edição de vídeo bruto, legenda, capa ou plano de produção para esses perfis. Identifica o
   perfil, aplica logo, paleta, tipografia, linguagem, legendas, ritmo, recursos visuais, CTA e
-  encerramento, escolhe a modalidade e os recursos da biblioteca conforme a narrativa, e só
-  renderiza após aprovação.
+  encerramento, escolhe a modalidade e os recursos da biblioteca (grupos A-J) conforme a
+  narrativa, gera prévia, renderiza o MP4 com o motor próprio (motor/) após aprovação e só
+  entrega depois do checklist obrigatório de qualidade.
 ---
 
 # Excellence Reels Studio
@@ -36,11 +37,12 @@ Não desenvolver material para Prevent ou Educação sem pedido explícito.
 | `perfis/` | Um módulo por perfil: logo, paleta, tipografia, linguagem, legendas, ritmo, recursos, CTA, encerramento |
 | `marcas-oficiais/` | **Somente** arquivos oficiais enviados pela Dra. Carol (logos, fontes, manuais). Nada da internet |
 | `modalidades/modalidades.md` | As 8 modalidades de Reel e quando usar cada uma |
-| `biblioteca-recursos/recursos.md` | Biblioteca de recursos visuais e matriz de seleção por assunto |
+| `biblioteca-recursos/recursos.md` | Biblioteca de recursos (A animações científicas, B infográficos, C humor, D b-roll, E apps, F efeitos e composição, G motion design, H storytelling visual, I sound design, J ganchos visuais) e matriz de seleção |
 | `fluxos/` | `video-bruto.md` (quando chega gravação) e `tema.md` (quando chega só o tema) |
-| `references/` | Padrão de edição, compliance em saúde, prompts de IA |
+| `references/` | Padrão de edição, compliance em saúde, prompts de IA, **checklist de qualidade obrigatório**, **auditoria técnica** (o que o motor faz e o que depende de integração) |
 | `styles/` | Estilos extraídos de vídeos (ex.: NAD+). Referência de qualidade técnica, não template |
 | `templates/` | Briefing e modelo do pacote de entrega |
+| `motor/` | **Produção real:** `montar.py` (renderiza MP4 e prévia a partir de um projeto JSON), `graficos.py` (grafismos e sons), `qc.py` (controle de qualidade). Ver `motor/README.md` |
 | `projetos/` | Um diretório por Reel, com o pacote aprovado e o aprendizado |
 
 ## Como decidir (sempre nesta ordem)
@@ -56,9 +58,13 @@ Não desenvolver material para Prevent ou Educação sem pedido explícito.
    trecho. Variar entre vídeos: consultar `projetos/` para não repetir a mesma fórmula.
 5. **Aplicar a identidade** do módulo do perfil: logo, cores, fontes, legenda, CTA e
    encerramento.
-6. **Montar o pacote** (`templates/roteiro-storyboard.md`) e **parar para aprovação**.
-7. **Produzir** só depois do OK; conferir o checklist final.
-8. **Registrar o aprendizado** em `projetos/<n>/aprendizado.md` (o que foi aprovado,
+6. **Montar o pacote** (`templates/roteiro-storyboard.md`) **com prévia em vídeo**
+   (`motor/montar.py --previa`; animatic quando ainda não há gravação) e **parar para
+   aprovação**.
+7. **Produzir** só depois do OK: `motor/montar.py` gera o MP4 final.
+8. **Controle de qualidade obrigatório:** `motor/qc.py` + revisão dos 13 itens de
+   `references/checklist-qualidade.md`. Vídeo sem QC aprovado não é entregue como final.
+9. **Registrar o aprendizado** em `projetos/<n>/aprendizado.md` (o que foi aprovado,
    ajustado e, quando houver, o desempenho).
 
 ## Regras de marca (inegociáveis)
@@ -78,7 +84,7 @@ Não desenvolver material para Prevent ou Educação sem pedido explícito.
   proporções didáticas marcadas como "ilustrativo".
 - Sem antes e depois, sem promessa de resultado, sem prazo de melhora.
 - Excellence Health: preço nunca aparece em conteúdo público.
-- Peças médicas: nome + CRM (e RQE se citar especialidade). Medicamentos pelo princípio
+- Peças médicas: nome + CRM (Dr. Fernando: CRM-GO 9372); sem RQE ou especialidade sem confirmação documental. Medicamentos pelo princípio
   ativo, sempre com prescrição e acompanhamento.
 - Nutricionista não prescreve nem aplica medicamentos; não associar a Dra. Carol a
   procedimentos médicos.

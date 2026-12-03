@@ -8,10 +8,28 @@ longevidade, exames, hormônios.
 
 | Item | Definição | Status |
 |---|---|---|
-| Logo | Não há logo pessoal. Se o vídeo leva ao Excellence Health, usar o logo do Excellence Health de `marcas-oficiais/excellence-health/` | Aguardando arquivo oficial |
-| Paleta | Até haver identidade própria: paleta do Excellence Health (azul-marinho #1C2A4A, dourado #C4A060, creme #F7F2E8, branco) | Proposta, a aprovar |
-| Tipografia | Títulos: Cormorant Garamond SemiBold. Legendas e números: DM Sans Bold | Proposta, a aprovar |
-| Assinatura | "Dr. Fernando Bernardes · CRM-GO ‹número›" (+ RQE se citar especialidade) | **Falta o número do CRM** |
+| Logo | Não há logo pessoal. Logo de marca só quando o vídeo leva a ela (Excellence Health ou Excellence Medical), e só de `marcas-oficiais/` | Aguardando aprovação dos arquivos |
+| Paleta | Paleta do Excellence Health (azul-marinho #1C2A4A, dourado #C4A060, creme #F7F2E8, branco) como **referência institucional**, obrigatória só nas peças que levam ao Excellence Health e no card de encerramento. Nos vídeos pessoais, a estética muda conforme o assunto (ver "Liberdade estética") | Aprovado em 2026-12-03 |
+| Tipografia | Títulos: Cormorant Garamond SemiBold. Legendas e números: DM Sans Bold (arquivos em `motor/fontes/`, licença OFL). Pode variar por estética | Em uso |
+| Assinatura | **"Dr. Fernando Bernardes · CRM-GO 9372"** | Confirmado em 2026-12-03 |
+| RQE e especialidade | **Não usar.** Não citar RQE nem anunciar especialidade médica até haver confirmação documental | Regra |
+
+## Liberdade estética (vídeos pessoais)
+
+A identidade do Dr. Fernando é a voz, o rigor e o humor, não uma paleta fixa. Escolher a
+estética pelo assunto e registrar a escolha no pacote do vídeo:
+
+| Estética | Quando | Visual |
+|---|---|---|
+| Cinematográfica | reflexões, longevidade, bastidores | grade de cor quente ou teal-laranja, planos lentos, barras de respiro, trilha orquestral leve |
+| Científica | mecanismos, estudos, medicamentos | fundo escuro neutro, animações A + infográficos B, rótulos limpos, azul e branco |
+| Esportiva | hipertrofia, treino, força | contraste alto, cortes rápidos no ritmo da batida, tipografia condensada, cores vivas |
+| Provocativa | mitos, polêmicas com base em evidência | palavra em tela cheia, preto e branco com uma cor de destaque, impacto sonoro |
+| Humorística | fixar uma ideia com leveza | colagem, cores saturadas, montagens C e F, timing de comédia |
+| Institucional | quando leva ao Excellence Health | paleta Excellence Health, serifada, muito respiro |
+
+Regras que não mudam com a estética: legenda legível, área segura, assinatura com CRM no
+encerramento, compliance CFM.
 
 ## Linguagem e posicionamento
 
@@ -57,6 +75,6 @@ institucional premium (quando leva ao Excellence Health).
 
 ## Encerramento padrão
 
-Card de 1,5-2 s: fundo azul-marinho, nome e CRM, logo do Excellence Health se aplicável,
+Card de 1,5-2 s: nome e "CRM-GO 9372" (fundo azul-marinho nas peças institucionais; nas pessoais, fundo coerente com a estética do vídeo), logo do Excellence Health se aplicável,
 linha de compliance quando houver medicamento ("Medicamentos só com prescrição e
 acompanhamento médico").

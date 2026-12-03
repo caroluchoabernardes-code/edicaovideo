@@ -15,7 +15,7 @@ leitura das normas vigentes do CFM e do CFN; em caso de dúvida, sinalizar e nã
 
 ## Peças com médico (Dr. Fernando, LigDoctor, Excellence Health)
 
-- Nome do médico e CRM na peça; RQE se citar especialidade.
+- Nome do médico e CRM na peça. Dr. Fernando: "CRM-GO 9372". Não citar RQE nem anunciar especialidade sem confirmação documental.
 - Caráter educativo; sem promessa de resultado, sem garantia, sem prazo.
 - Sem antes e depois de pacientes; sem depoimento com resultado clínico.
 - Medicamentos: princípio ativo, nunca marca comercial como chamariz; sempre associar a

@@ -37,6 +37,7 @@ claude plugin install reverse-any-video@reverse-any-video-marketplace
 |---|---|---|---|
 | ffmpeg | qualquer recente | cortar, analisar e montar vídeo | `brew install ffmpeg` |
 | Python | 3.9+ com numpy | scripts de análise | já vem no Mac; `pip3 install numpy` |
+| Pillow + pyspellchecker | recentes | motor de produção (grafismos, QC, ortografia) | `pip3 install pillow pyspellchecker` |
 | Node.js | 18+ | edicaovideo e Remotion | https://nodejs.org (LTS) |
 | yt-dlp | recente | baixar vídeo por link | `brew install yt-dlp` |
 | Fontes | DM Sans, Cormorant Garamond (OFL) | identidade Excellence Health | Google Fonts |

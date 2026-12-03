@@ -12,4 +12,7 @@
 7. **Pacote completo** (`templates/roteiro-storyboard.md`): legendas e destaques, prompts de
    IA, sound design, orientações de gravação e edição, capa, legenda de publicação,
    referências, checklist de compliance.
-8. **Parar para aprovação.** Só depois: gravação, produção e renderização.
+8. **Prévia em vídeo (animatic):** projeto JSON sem `fonte`, com cartões de plano onde entrarão
+   as gravações, grafismos reais, legendas no tempo estimado e sons (ver
+   `projetos/001-perdeu-peso-ou-musculo/previa/construir_animatic.py`).
+9. **Parar para aprovação.** Só depois: gravação → fluxo `video-bruto.md` → render final → QC.

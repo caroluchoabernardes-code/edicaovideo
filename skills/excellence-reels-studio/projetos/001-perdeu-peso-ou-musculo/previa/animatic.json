@@ -1,0 +1,1167 @@
+{
+ "_nota": "Animatic do Reel 001 v2: tempos estimados pelo roteiro; trocar cartões pelas gravações.",
+ "duracao": 55.4,
+ "fundo": "#1C2A4A",
+ "palavras": [
+  {
+   "w": "Você",
+   "start": 0.3,
+   "end": 0.57
+  },
+  {
+   "w": "perdeu",
+   "start": 0.6,
+   "end": 0.87
+  },
+  {
+   "w": "dez",
+   "start": 0.9,
+   "end": 1.17
+  },
+  {
+   "w": "quilos.",
+   "start": 1.2,
+   "end": 1.47
+  },
+  {
+   "w": "Mas",
+   "start": 1.9,
+   "end": 2.06
+  },
+  {
+   "w": "já",
+   "start": 2.078,
+   "end": 2.238
+  },
+  {
+   "w": "parou",
+   "start": 2.256,
+   "end": 2.416
+  },
+  {
+   "w": "pra",
+   "start": 2.433,
+   "end": 2.593
+  },
+  {
+   "w": "pensar",
+   "start": 2.611,
+   "end": 2.771
+  },
+  {
+   "w": "no",
+   "start": 2.789,
+   "end": 2.949
+  },
+  {
+   "w": "que",
+   "start": 2.967,
+   "end": 3.127
+  },
+  {
+   "w": "realmente",
+   "start": 3.144,
+   "end": 3.304
+  },
+  {
+   "w": "perdeu?",
+   "start": 3.322,
+   "end": 3.482
+  },
+  {
+   "w": "A",
+   "start": 3.6,
+   "end": 3.877
+  },
+  {
+   "w": "balança",
+   "start": 3.908,
+   "end": 4.186
+  },
+  {
+   "w": "não",
+   "start": 4.217,
+   "end": 4.494
+  },
+  {
+   "w": "mente.",
+   "start": 4.525,
+   "end": 4.803
+  },
+  {
+   "w": "Mas",
+   "start": 4.833,
+   "end": 5.111
+  },
+  {
+   "w": "ela",
+   "start": 5.142,
+   "end": 5.419
+  },
+  {
+   "w": "também",
+   "start": 5.45,
+   "end": 5.728
+  },
+  {
+   "w": "não",
+   "start": 5.758,
+   "end": 6.036
+  },
+  {
+   "w": "conta",
+   "start": 6.067,
+   "end": 6.344
+  },
+  {
+   "w": "a",
+   "start": 6.375,
+   "end": 6.652
+  },
+  {
+   "w": "história",
+   "start": 6.683,
+   "end": 6.961
+  },
+  {
+   "w": "inteira.",
+   "start": 6.992,
+   "end": 7.269
+  },
+  {
+   "w": "O",
+   "start": 7.4,
+   "end": 7.708
+  },
+  {
+   "w": "seu",
+   "start": 7.742,
+   "end": 8.049
+  },
+  {
+   "w": "peso",
+   "start": 8.083,
+   "end": 8.391
+  },
+  {
+   "w": "é",
+   "start": 8.425,
+   "end": 8.732
+  },
+  {
+   "w": "a",
+   "start": 8.767,
+   "end": 9.074
+  },
+  {
+   "w": "soma",
+   "start": 9.108,
+   "end": 9.416
+  },
+  {
+   "w": "de",
+   "start": 9.45,
+   "end": 9.758
+  },
+  {
+   "w": "tudo:",
+   "start": 9.792,
+   "end": 10.099
+  },
+  {
+   "w": "gordura,",
+   "start": 10.133,
+   "end": 10.441
+  },
+  {
+   "w": "músculo,",
+   "start": 10.475,
+   "end": 10.783
+  },
+  {
+   "w": "água,",
+   "start": 10.817,
+   "end": 11.124
+  },
+  {
+   "w": "osso.",
+   "start": 11.158,
+   "end": 11.466
+  },
+  {
+   "w": "Quando",
+   "start": 11.6,
+   "end": 11.861
+  },
+  {
+   "w": "você",
+   "start": 11.89,
+   "end": 12.151
+  },
+  {
+   "w": "emagrece,",
+   "start": 12.18,
+   "end": 12.441
+  },
+  {
+   "w": "nem",
+   "start": 12.47,
+   "end": 12.731
+  },
+  {
+   "w": "tudo",
+   "start": 12.76,
+   "end": 13.021
+  },
+  {
+   "w": "o",
+   "start": 13.05,
+   "end": 13.311
+  },
+  {
+   "w": "que",
+   "start": 13.34,
+   "end": 13.601
+  },
+  {
+   "w": "sai",
+   "start": 13.63,
+   "end": 13.891
+  },
+  {
+   "w": "é",
+   "start": 13.92,
+   "end": 14.181
+  },
+  {
+   "w": "gordura.",
+   "start": 14.21,
+   "end": 14.471
+  },
+  {
+   "w": "Uma",
+   "start": 14.5,
+   "end": 14.761
+  },
+  {
+   "w": "parte",
+   "start": 14.79,
+   "end": 15.051
+  },
+  {
+   "w": "é",
+   "start": 15.08,
+   "end": 15.341
+  },
+  {
+   "w": "massa",
+   "start": 15.37,
+   "end": 15.631
+  },
+  {
+   "w": "magra,",
+   "start": 15.66,
+   "end": 15.921
+  },
+  {
+   "w": "e",
+   "start": 15.95,
+   "end": 16.211
+  },
+  {
+   "w": "o",
+   "start": 16.24,
+   "end": 16.501
+  },
+  {
+   "w": "músculo",
+   "start": 16.53,
+   "end": 16.791
+  },
+  {
+   "w": "está",
+   "start": 16.82,
+   "end": 17.081
+  },
+  {
+   "w": "nela.",
+   "start": 17.11,
+   "end": 17.371
+  },
+  {
+   "w": "Com",
+   "start": 17.6,
+   "end": 17.852
+  },
+  {
+   "w": "semaglutida",
+   "start": 17.88,
+   "end": 18.132
+  },
+  {
+   "w": "e",
+   "start": 18.16,
+   "end": 18.412
+  },
+  {
+   "w": "tirzepatida,",
+   "start": 18.44,
+   "end": 18.692
+  },
+  {
+   "w": "a",
+   "start": 18.72,
+   "end": 18.972
+  },
+  {
+   "w": "perda",
+   "start": 19.0,
+   "end": 19.252
+  },
+  {
+   "w": "de",
+   "start": 19.28,
+   "end": 19.532
+  },
+  {
+   "w": "peso",
+   "start": 19.56,
+   "end": 19.812
+  },
+  {
+   "w": "pode",
+   "start": 19.84,
+   "end": 20.092
+  },
+  {
+   "w": "ser",
+   "start": 20.12,
+   "end": 20.372
+  },
+  {
+   "w": "grande.",
+   "start": 20.4,
+   "end": 20.652
+  },
+  {
+   "w": "E",
+   "start": 20.68,
+   "end": 20.932
+  },
+  {
+   "w": "a",
+   "start": 20.96,
+   "end": 21.212
+  },
+  {
+   "w": "parte",
+   "start": 21.24,
+   "end": 21.492
+  },
+  {
+   "w": "que",
+   "start": 21.52,
+   "end": 21.772
+  },
+  {
+   "w": "vem",
+   "start": 21.8,
+   "end": 22.052
+  },
+  {
+   "w": "da",
+   "start": 22.08,
+   "end": 22.332
+  },
+  {
+   "w": "massa",
+   "start": 22.36,
+   "end": 22.612
+  },
+  {
+   "w": "magra",
+   "start": 22.64,
+   "end": 22.892
+  },
+  {
+   "w": "varia",
+   "start": 22.92,
+   "end": 23.172
+  },
+  {
+   "w": "muito",
+   "start": 23.2,
+   "end": 23.452
+  },
+  {
+   "w": "de",
+   "start": 23.48,
+   "end": 23.732
+  },
+  {
+   "w": "pessoa",
+   "start": 23.76,
+   "end": 24.012
+  },
+  {
+   "w": "pra",
+   "start": 24.04,
+   "end": 24.292
+  },
+  {
+   "w": "pessoa.",
+   "start": 24.32,
+   "end": 24.572
+  },
+  {
+   "w": "E",
+   "start": 24.8,
+   "end": 25.088
+  },
+  {
+   "w": "músculo",
+   "start": 25.12,
+   "end": 25.408
+  },
+  {
+   "w": "não",
+   "start": 25.44,
+   "end": 25.728
+  },
+  {
+   "w": "é",
+   "start": 25.76,
+   "end": 26.048
+  },
+  {
+   "w": "só",
+   "start": 26.08,
+   "end": 26.368
+  },
+  {
+   "w": "estética.",
+   "start": 26.4,
+   "end": 26.688
+  },
+  {
+   "w": "É",
+   "start": 26.72,
+   "end": 27.008
+  },
+  {
+   "w": "força,",
+   "start": 27.04,
+   "end": 27.328
+  },
+  {
+   "w": "é",
+   "start": 27.36,
+   "end": 27.648
+  },
+  {
+   "w": "metabolismo,",
+   "start": 27.68,
+   "end": 27.968
+  },
+  {
+   "w": "é",
+   "start": 28.0,
+   "end": 28.288
+  },
+  {
+   "w": "autonomia",
+   "start": 28.32,
+   "end": 28.608
+  },
+  {
+   "w": "pra",
+   "start": 28.64,
+   "end": 28.928
+  },
+  {
+   "w": "envelhecer",
+   "start": 28.96,
+   "end": 29.248
+  },
+  {
+   "w": "bem.",
+   "start": 29.28,
+   "end": 29.568
+  },
+  {
+   "w": "Então,",
+   "start": 29.8,
+   "end": 30.1
+  },
+  {
+   "w": "três",
+   "start": 30.133,
+   "end": 30.433
+  },
+  {
+   "w": "coisas",
+   "start": 30.467,
+   "end": 30.767
+  },
+  {
+   "w": "não",
+   "start": 30.8,
+   "end": 31.1
+  },
+  {
+   "w": "podem",
+   "start": 31.133,
+   "end": 31.433
+  },
+  {
+   "w": "faltar.",
+   "start": 31.467,
+   "end": 31.767
+  },
+  {
+   "w": "Proteína",
+   "start": 32.0,
+   "end": 32.36
+  },
+  {
+   "w": "na",
+   "start": 32.4,
+   "end": 32.76
+  },
+  {
+   "w": "quantidade",
+   "start": 32.8,
+   "end": 33.16
+  },
+  {
+   "w": "certa",
+   "start": 33.2,
+   "end": 33.56
+  },
+  {
+   "w": "pra",
+   "start": 33.6,
+   "end": 33.96
+  },
+  {
+   "w": "você.",
+   "start": 34.0,
+   "end": 34.36
+  },
+  {
+   "w": "Treino",
+   "start": 34.6,
+   "end": 34.996
+  },
+  {
+   "w": "de",
+   "start": 35.04,
+   "end": 35.436
+  },
+  {
+   "w": "força,",
+   "start": 35.48,
+   "end": 35.876
+  },
+  {
+   "w": "com",
+   "start": 35.92,
+   "end": 36.316
+  },
+  {
+   "w": "regularidade.",
+   "start": 36.36,
+   "end": 36.756
+  },
+  {
+   "w": "E",
+   "start": 37.0,
+   "end": 37.34
+  },
+  {
+   "w": "avaliação",
+   "start": 37.378,
+   "end": 37.718
+  },
+  {
+   "w": "da",
+   "start": 37.756,
+   "end": 38.096
+  },
+  {
+   "w": "composição",
+   "start": 38.133,
+   "end": 38.473
+  },
+  {
+   "w": "corporal,",
+   "start": 38.511,
+   "end": 38.851
+  },
+  {
+   "w": "não",
+   "start": 38.889,
+   "end": 39.229
+  },
+  {
+   "w": "só",
+   "start": 39.267,
+   "end": 39.607
+  },
+  {
+   "w": "da",
+   "start": 39.644,
+   "end": 39.984
+  },
+  {
+   "w": "balança.",
+   "start": 40.022,
+   "end": 40.362
+  },
+  {
+   "w": "O",
+   "start": 40.6,
+   "end": 40.864
+  },
+  {
+   "w": "remédio",
+   "start": 40.893,
+   "end": 41.157
+  },
+  {
+   "w": "ajuda",
+   "start": 41.187,
+   "end": 41.451
+  },
+  {
+   "w": "a",
+   "start": 41.48,
+   "end": 41.744
+  },
+  {
+   "w": "perder",
+   "start": 41.773,
+   "end": 42.037
+  },
+  {
+   "w": "peso.",
+   "start": 42.067,
+   "end": 42.331
+  },
+  {
+   "w": "O",
+   "start": 42.36,
+   "end": 42.624
+  },
+  {
+   "w": "acompanhamento",
+   "start": 42.653,
+   "end": 42.917
+  },
+  {
+   "w": "cuida",
+   "start": 42.947,
+   "end": 43.211
+  },
+  {
+   "w": "pra",
+   "start": 43.24,
+   "end": 43.504
+  },
+  {
+   "w": "que",
+   "start": 43.533,
+   "end": 43.797
+  },
+  {
+   "w": "seja",
+   "start": 43.827,
+   "end": 44.091
+  },
+  {
+   "w": "a",
+   "start": 44.12,
+   "end": 44.384
+  },
+  {
+   "w": "perda",
+   "start": 44.413,
+   "end": 44.677
+  },
+  {
+   "w": "certa.",
+   "start": 44.707,
+   "end": 44.971
+  },
+  {
+   "w": "No",
+   "start": 45.2,
+   "end": 45.475
+  },
+  {
+   "w": "Excellence",
+   "start": 45.506,
+   "end": 45.781
+  },
+  {
+   "w": "Health,",
+   "start": 45.812,
+   "end": 46.087
+  },
+  {
+   "w": "médico",
+   "start": 46.118,
+   "end": 46.393
+  },
+  {
+   "w": "e",
+   "start": 46.424,
+   "end": 46.699
+  },
+  {
+   "w": "nutricionista",
+   "start": 46.729,
+   "end": 47.005
+  },
+  {
+   "w": "acompanham",
+   "start": 47.035,
+   "end": 47.311
+  },
+  {
+   "w": "juntos",
+   "start": 47.341,
+   "end": 47.616
+  },
+  {
+   "w": "o",
+   "start": 47.647,
+   "end": 47.922
+  },
+  {
+   "w": "que",
+   "start": 47.953,
+   "end": 48.228
+  },
+  {
+   "w": "você",
+   "start": 48.259,
+   "end": 48.534
+  },
+  {
+   "w": "perde",
+   "start": 48.565,
+   "end": 48.84
+  },
+  {
+   "w": "e",
+   "start": 48.871,
+   "end": 49.146
+  },
+  {
+   "w": "o",
+   "start": 49.176,
+   "end": 49.452
+  },
+  {
+   "w": "que",
+   "start": 49.482,
+   "end": 49.758
+  },
+  {
+   "w": "você",
+   "start": 49.788,
+   "end": 50.064
+  },
+  {
+   "w": "preserva.",
+   "start": 50.094,
+   "end": 50.369
+  },
+  {
+   "w": "Porque",
+   "start": 50.6,
+   "end": 50.852
+  },
+  {
+   "w": "emagrecer",
+   "start": 50.88,
+   "end": 51.132
+  },
+  {
+   "w": "é",
+   "start": 51.16,
+   "end": 51.412
+  },
+  {
+   "w": "perder",
+   "start": 51.44,
+   "end": 51.692
+  },
+  {
+   "w": "gordura.",
+   "start": 51.72,
+   "end": 51.972
+  }
+ ],
+ "palavras_no_tempo_do_bruto": false,
+ "destaques": [
+  "quilos",
+  "realmente",
+  "inteira",
+  "músculo",
+  "gordura",
+  "magra",
+  "pessoa",
+  "força",
+  "metabolismo",
+  "autonomia",
+  "proteína",
+  "treino",
+  "composição",
+  "certa",
+  "juntos",
+  "preserva"
+ ],
+ "estilo_legenda": {
+  "palavras_por_tela": 3,
+  "y": 1340,
+  "tamanho": 72,
+  "destaque": "#C4A060"
+ },
+ "textos": [
+  {
+   "texto": "−10 kg",
+   "inicio": 0.2,
+   "fim": 1.6,
+   "y": 820,
+   "tamanho": 190,
+   "animacao": "slam",
+   "cor": "#C4A060"
+  },
+  {
+   "texto": "?",
+   "inicio": 5.6,
+   "fim": 7.4,
+   "x": 860,
+   "y": 640,
+   "tamanho": 220,
+   "animacao": "pop",
+   "cor": "#C4A060"
+  },
+  {
+   "texto": "3 COISAS",
+   "inicio": 30.0,
+   "fim": 31.9,
+   "y": 800,
+   "tamanho": 150,
+   "animacao": "slam",
+   "cor": "#C4A060"
+  }
+ ],
+ "camadas": [
+  {
+   "arquivo": "recursos/c01.png",
+   "inicio": 0,
+   "fim": 1.6,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c02.png",
+   "inicio": 1.6,
+   "fim": 3.6,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c03.png",
+   "inicio": 3.6,
+   "fim": 7.4,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c04.png",
+   "inicio": 7.4,
+   "fim": 11.6,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c05.png",
+   "inicio": 11.6,
+   "fim": 15.6,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c05b.png",
+   "inicio": 15.6,
+   "fim": 17.6,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c06.png",
+   "inicio": 17.6,
+   "fim": 21.2,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c07.png",
+   "inicio": 21.2,
+   "fim": 24.8,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c08a.png",
+   "inicio": 24.8,
+   "fim": 26.4,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c08b.png",
+   "inicio": 26.4,
+   "fim": 28.0,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c08c.png",
+   "inicio": 28.0,
+   "fim": 29.8,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c09.png",
+   "inicio": 29.8,
+   "fim": 32.0,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c10.png",
+   "inicio": 32.0,
+   "fim": 34.6,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c11.png",
+   "inicio": 34.6,
+   "fim": 37.0,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c12.png",
+   "inicio": 37.0,
+   "fim": 40.6,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c13.png",
+   "inicio": 40.6,
+   "fim": 45.2,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c14.png",
+   "inicio": 45.2,
+   "fim": 50.6,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/c15.png",
+   "inicio": 50.6,
+   "fim": 53.4,
+   "fade": 0.0
+  },
+  {
+   "arquivo": "recursos/b1-barra.mov",
+   "inicio": 11.8,
+   "fim": 15.6,
+   "fade": 0.15
+  },
+  {
+   "arquivo": "recursos/g1-medicamentos.mov",
+   "inicio": 17.7,
+   "fim": 21.1,
+   "fade": 0.1
+  },
+  {
+   "arquivo": "recursos/b3-comparacao.png",
+   "inicio": 21.3,
+   "fim": 24.7,
+   "fade": 0.2
+  },
+  {
+   "arquivo": "recursos/g1-0.mov",
+   "inicio": 24.9,
+   "fim": 26.4,
+   "fade": 0.05
+  },
+  {
+   "arquivo": "recursos/g1-1.mov",
+   "inicio": 26.5,
+   "fim": 28.0,
+   "fade": 0.05
+  },
+  {
+   "arquivo": "recursos/g1-2.mov",
+   "inicio": 28.1,
+   "fim": 29.7,
+   "fade": 0.05
+  },
+  {
+   "arquivo": "recursos/g6-pilares.mov",
+   "inicio": 32.0,
+   "fim": 40.5,
+   "fade": 0.15
+  },
+  {
+   "arquivo": "recursos/g1-final.mov",
+   "inicio": 52.1,
+   "fim": 53.4,
+   "fade": 0.05
+  },
+  {
+   "arquivo": "recursos/card-final.mp4",
+   "inicio": 53.4,
+   "fim": 55.4,
+   "fade": 0.2
+  }
+ ],
+ "sfx": [
+  {
+   "arquivo": "recursos/tique.wav",
+   "t": 0.1,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/tique.wav",
+   "t": 0.35,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/tique.wav",
+   "t": 0.6,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/tique.wav",
+   "t": 0.85,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/tique.wav",
+   "t": 7.6,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/tique.wav",
+   "t": 8.6,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/tique.wav",
+   "t": 9.6,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/tique.wav",
+   "t": 10.6,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/tique.wav",
+   "t": 21.4,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/tique.wav",
+   "t": 22.6,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/pop.wav",
+   "t": 1.2,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/pop.wav",
+   "t": 5.6,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/pop.wav",
+   "t": 32.0,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/pop.wav",
+   "t": 34.6,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/pop.wav",
+   "t": 37.0,
+   "vol": 0.5
+  },
+  {
+   "arquivo": "recursos/whoosh.wav",
+   "t": 1.6,
+   "vol": 0.45
+  },
+  {
+   "arquivo": "recursos/whoosh.wav",
+   "t": 13.0,
+   "vol": 0.45
+  },
+  {
+   "arquivo": "recursos/whoosh.wav",
+   "t": 17.6,
+   "vol": 0.45
+  },
+  {
+   "arquivo": "recursos/impacto.wav",
+   "t": 0.2,
+   "vol": 0.7
+  },
+  {
+   "arquivo": "recursos/impacto.wav",
+   "t": 16.8,
+   "vol": 0.7
+  },
+  {
+   "arquivo": "recursos/impacto.wav",
+   "t": 24.9,
+   "vol": 0.7
+  },
+  {
+   "arquivo": "recursos/impacto.wav",
+   "t": 26.5,
+   "vol": 0.7
+  },
+  {
+   "arquivo": "recursos/impacto.wav",
+   "t": 28.1,
+   "vol": 0.7
+  },
+  {
+   "arquivo": "recursos/impacto.wav",
+   "t": 52.1,
+   "vol": 0.7
+  },
+  {
+   "arquivo": "recursos/riser.wav",
+   "t": 29.9,
+   "vol": 0.5
+  }
+ ],
+ "trilha": {
+  "arquivo": "recursos/trilha-teste.wav",
+  "vol": 0.35,
+  "ducking": false
+ },
+ "audio": {
+  "limpeza": false,
+  "lufs": -14
+ },
+ "cor": {
+  "contraste": 1.0,
+  "saturacao": 1.0
+ },
+ "saida": "saida/reel001-v2-animatic.mp4"
+}

@@ -11,7 +11,7 @@ planejamento alimentar.
 | Item | Definição | Status |
 |---|---|---|
 | Logo | Somente o arquivo oficial em `marcas-oficiais/ligdoctor-nutri/`. **Não usar a logo da LigDoctor** | **Aguardando o arquivo oficial** |
-| Paleta | Definir a partir da logo oficial. A landing page em NutriAIExcellence/ligdoctor usa azul-marinho/dourado/creme, que é a paleta do Excellence Health: não usar sem confirmação | Pendente |
+| Paleta | Observado nas artes de anúncio do Drive (27/11/2026): fundo azul-petróleo escuro, verde-limão como destaque (caixas, botão "Comece hoje"), texto branco, títulos serifados. **Referência observada, não confirmada**: confirmar ou enviar o manual. Não usar a paleta do Excellence Health | Pendente de confirmação |
 | Tipografia | Pendente (a landing usa Cormorant Garamond + DM Sans) | Pendente |
 
 Enquanto a logo oficial não chegar: produzir roteiro e storyboard normalmente; na

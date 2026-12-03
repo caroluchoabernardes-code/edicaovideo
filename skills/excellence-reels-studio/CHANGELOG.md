@@ -1,0 +1,50 @@
+# Histórico de versões: excellence-reels-studio
+
+Cada versão tem um backup ZIP próprio. **Nenhum backup anterior é sobrescrito.**
+
+## v4 (2026-12-03): produção real de vídeo
+
+**Aprovado pela Dra. Carol:** estrutura central da v3.
+
+**Novo**
+- `motor/` com três ferramentas:
+  - `montar.py`: projeto JSON → MP4 1080×1920 ou prévia 540×960. Faz corte de pausas, cortes manuais, zoom e punch-in, legenda por palavra com destaque, camadas, textos animados, cor, limpeza e nivelamento de áudio (−14 LUFS), trilha com ducking e efeitos sonoros.
+  - `graficos.py`: barra que se divide, contador, tipografia cinética, checklist, card de encerramento, efeitos sonoros próprios.
+  - `qc.py`: controle de qualidade automático com relatório e folha de contato.
+  - Fontes DM Sans e Cormorant Garamond (licença OFL) e dicionário extra.
+- `references/auditoria-tecnica.md`: as 14 funções classificadas com evidência de teste.
+- `references/checklist-qualidade.md`: checklist obrigatório de 13 itens antes de qualquer entrega.
+- Biblioteca: grupos **F** (efeitos e composição), **G** (motion design), **H** (storytelling visual), **I** (sound design) e **J** (ganchos visuais), com regra de uso e limites por vídeo.
+- Reel 001 **v2** (`roteiro-storyboard-v2.md`) com os novos recursos e prévia animada (`previa/saida/reel001-v2-animatic-PREVIA.mp4`). A v1 foi preservada.
+- `marcas-oficiais/excellence-medical/`: nova pasta para separar a clínica do produto Excellence Health.
+
+**Alterado**
+- Dr. Fernando:
+  - assinatura "CRM-GO 9372";
+  - **sem RQE e sem especialidade** até confirmação documental;
+  - paleta do Excellence Health virou referência institucional, não obrigatória;
+  - nova seção "Liberdade estética" (cinematográfica, científica, esportiva, provocativa, humorística, institucional).
+- Excellence Health: sem logo encontrada no Drive. "LOGO EXCELLENCE 2022" é da clínica e **não** será usada no produto sem decisão. Encerramento em tipografia.
+- LigDoctor Nutri: paleta observada nas artes do Drive, registrada como **não confirmada**. Logo continua pendente.
+- Fluxos de vídeo bruto e de tema passaram a usar o motor, a prévia e o QC obrigatório.
+- SKILL.md: ordem de decisão inclui prévia em vídeo e QC.
+
+**Testado nesta versão**
+- Vídeo do NAD+ (73,8 s): pausas removidas (−8,4 s), zoom, legenda, grafismos, efeitos, trilha, cor e MP4.
+- QC aprovado: 1080×1920, 30 fps, 11,9 Mbps, −14,7 LUFS, −2,1 dBTP.
+- Alteração pontual: trocar o texto do gancho e renderizar de novo.
+- Motor do edicaovideo de ponta a ponta, com transcrição em cache.
+
+**Pendências**
+- Transcrição na nuvem: depende de liberar huggingface.co.
+- Logos para aprovação: Excellence Medical (candidato) e LigDoctor Nutri (falta o arquivo).
+- Aprovação do Reel 001 v2.
+
+## v3 (2026-12-03)
+Foco em 4 perfis, módulos por perfil, 8 modalidades, biblioteca A-E, fluxos vídeo bruto × tema, pasta `marcas-oficiais/`.
+
+## v2 (2026-12-03)
+Sistema excellence-reels-studio: padrões de edição, identidades, Reel 001 v1.
+
+## v1 (2026-12-03)
+Skill de estilo `reel-explicativo-karaoke-roxo` extraída do Reel do NAD+.
