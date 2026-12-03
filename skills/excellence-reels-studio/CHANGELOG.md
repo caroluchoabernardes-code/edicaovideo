@@ -48,3 +48,7 @@ Sistema excellence-reels-studio: padrões de edição, identidades, Reel 001 v1.
 
 ## v1 (2026-12-03)
 Skill de estilo `reel-explicativo-karaoke-roxo` extraída do Reel do NAD+.
+
+## v4.1 (2026-12-03)
+- "LOGO EXCELLENCE 2022" marcado como desatualizado e reprovado. As logos atualizadas estão nas
+  conversas do ChatGPT da Dra. Carol; aguardando os arquivos.

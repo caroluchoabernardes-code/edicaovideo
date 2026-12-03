@@ -9,7 +9,7 @@ recriado. Cada pasta tem um LEIA-ME com o que já existe e o que falta.
 | `dra-carol/` | Vazia: falta logo/manual, se existir |
 | `ligdoctor-nutri/` | **Sem arquivo oficial.** No Drive só há a logo dentro das artes de anúncio (recorte mostrado para referência). Aguardando PNG transparente ou SVG |
 | `excellence-health/` | **Sem arquivo.** Nenhuma logo do produto Excellence Health encontrada no Drive |
-| `excellence-medical/` | Candidato encontrado: "LOGO EXCELLENCE 2022" = logo da **clínica** Excellence Medical Group. **Aguardando aprovação** (prévia enviada) |
+| `excellence-medical/` | "LOGO EXCELLENCE 2022" **reprovado: desatualizado** (Dra. Carol, 2026-12-03). Aguardando os arquivos atualizados |
 
 ## Distinção obrigatória entre clínica e produto
 
