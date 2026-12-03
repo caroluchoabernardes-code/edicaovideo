@@ -1,7 +1,7 @@
 # Reel 001 v2: Você perdeu peso ou perdeu músculo?
 
 > A versão 1 (`roteiro-storyboard.md`) continua preservada. Esta v2 incorpora os grupos F a J
-> da biblioteca, o CRM confirmado e a regra nova de logos. **Status: aguardando aprovação.
+> da biblioteca, o CRM confirmado e a regra nova de logos. **Status: aprovado pela Dra. Carol em 2026-12-03; aguardando gravação (ver `guia-gravacao.md`).
 > Nada foi renderizado em versão final**; existe só a prévia animada
 > (`previa/saida/reel001-v2-animatic-PREVIA.mp4`).
 
