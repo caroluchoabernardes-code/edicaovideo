@@ -1,0 +1,32 @@
+{
+  "duracao_s": 23.54,
+  "formato": "720x1280 vertical 24.0 fps",
+  "planos": 8,
+  "plano_medio_s": 2.94,
+  "plano_mediano_s": 2.46,
+  "plano_mais_longo_s": 6.29,
+  "cortes_por_minuto": 17.8,
+  "cortes_nos_3s_iniciais": 0,
+  "primeiro_corte_s": 6.29,
+  "cortes_por_quarto": [
+    0,
+    3,
+    2,
+    2
+  ],
+  "planos_acima_de_3s": [
+    {
+      "inicio": 0.0,
+      "dur": 6.292
+    }
+  ],
+  "audio": {
+    "proporcao_com_som": 0.93,
+    "silencios": 3,
+    "sincronia_com_batida": 0.857
+  },
+  "efeitos_sonoros_por_minuto": 81.7,
+  "efeitos_sonoros_em_cortes": 1,
+  "volume_lufs": -23.2,
+  "pico_dbfs": -6.1
+}

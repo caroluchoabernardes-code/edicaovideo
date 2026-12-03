@@ -9,7 +9,9 @@ description: >
   encerramento, escolhe a modalidade e os recursos da biblioteca (grupos A-J) conforme a
   narrativa, gera prévia, renderiza o MP4 com o motor próprio (motor/) após aprovação e só
   entrega depois do checklist obrigatório de qualidade. Também faz engenharia reversa de Reels
-  de referência (links do Instagram, vídeos, roteiros) e entrega o pacote de 10 itens adaptado.
+  de referência (links do Instagram, vídeos, roteiros) e entrega o pacote de 10 itens adaptado;
+  ou parte de roteiro próprio (Modo B) com plano criativo por função narrativa. Estilos de vlog,
+  receita e humor com emoji para a Dra. Carol.
 ---
 
 # Excellence Reels Studio
@@ -39,13 +41,14 @@ Não desenvolver material para Prevent ou Educação sem pedido explícito.
 | `marcas-oficiais/` | **Somente** arquivos oficiais enviados pela Dra. Carol (logos, fontes, manuais). Nada da internet |
 | `modalidades/modalidades.md` | As 8 modalidades de Reel e quando usar cada uma |
 | `biblioteca-recursos/recursos.md` | Biblioteca de recursos (A animações científicas, B infográficos, C humor, D b-roll, E apps, F efeitos e composição, G motion design, H storytelling visual, I sound design, J ganchos visuais) e matriz de seleção |
-| `fluxos/` | `referencia.md` (chegou uma referência), `video-bruto.md` (chegou gravação) e `tema.md` (chegou só o tema) |
+| `fluxos/` | `referencia.md` (Modo A: chegou uma referência), `roteiro-proprio.md` (Modo B: roteiro próprio + perfil + estilo), `inteligencia-criativa.md` (função e emoção de cada momento), `video-bruto.md` (chegou gravação) e `tema.md` (chegou só o tema) |
 | `references/` | Padrão de edição, compliance em saúde, prompts de IA, **checklist de qualidade obrigatório**, **auditoria técnica** (o que o motor faz e o que depende de integração) |
 | `styles/` | Estilos extraídos de vídeos (ex.: NAD+). Referência de qualidade técnica, não template |
 | `templates/` | Briefing, modelo do pacote de entrega e `pacote-referencia.md` (os 10 entregáveis) |
-| `biblioteca-recursos/tecnicas.md` | Técnicas aprendidas com referências (geradas por `motor/tecnicas.py`; só as aprovadas entram em roteiros) |
+| `biblioteca-recursos/tecnicas.md` | Técnicas aprendidas com referências, com ficha completa (categoria, objetivo, momento, mecanismo, perfis, complexidade, ferramentas, custo, exemplos, quando não usar, histórico e desempenho). Gerado por `motor/tecnicas.py`; só as aprovadas entram em roteiros |
+| `biblioteca-recursos/luts/` | LUTs próprias por perfil e estilo (`motor/luts.py`) |
 | `tests/` | Testes automatizados (`bash tests/rodar.sh`): rodar depois de qualquer mudança no motor |
-| `motor/` | **Produção real:** `montar.py` (MP4 e prévia a partir de um projeto JSON), `graficos.py` (grafismos e sons), `qc.py` (QC do vídeo), `referencia.py` (engenharia reversa medida), `tecnicas.py` (biblioteca de técnicas e controle de repetição), `compliance.py` (verificação de texto), `documento.py` (PDF e teleprompter). Ver `motor/README.md` |
+| `motor/` | **Produção real:** `montar.py` (MP4 e prévia a partir de um projeto JSON), `graficos.py` (grafismos e sons), `qc.py` (QC do vídeo), `referencia.py` (engenharia reversa medida), `tecnicas.py` (biblioteca de técnicas e controle de repetição), `compliance.py` (verificação de texto), `documento.py` (PDF e teleprompter), `criativo.py` (Modo B: plano criativo), `transcrever.py` (Whisper local), `visao.py` (rastreio de pessoa e recorte, local), `luts.py`, `keyframes.py`. Ver `motor/README.md` |
 | `projetos/` | Um diretório por Reel, com o pacote aprovado e o aprendizado |
 
 ## Como decidir (sempre nesta ordem)
@@ -56,6 +59,9 @@ Não desenvolver material para Prevent ou Educação sem pedido explícito.
    - Referência (link, vídeo de outro perfil, roteiro de terceiros) → `fluxos/referencia.md`.
    - Vídeo bruto → `fluxos/video-bruto.md` (não pedir roteiro escrito).
    - Só tema → `fluxos/tema.md` (escrever o roteiro completo).
+   - Roteiro próprio + perfil + estilo (vlog, receita, crianças…) → `fluxos/roteiro-proprio.md`
+     (`python3 motor/criativo.py roteiro.md --perfil … --estilo …`).
+   - Em todos: cada recurso precisa de função narrativa e porquê (`fluxos/inteligencia-criativa.md`).
 3. **Escolher a modalidade** em `modalidades/modalidades.md` conforme objetivo e público.
    Pode combinar duas (ex.: provocativo + científico).
 4. **Selecionar recursos** em `biblioteca-recursos/recursos.md` e técnicas aprovadas em
@@ -95,6 +101,8 @@ Não desenvolver material para Prevent ou Educação sem pedido explícito.
 - Nutricionista não prescreve nem aplica medicamentos; não associar a Dra. Carol a
   procedimentos médicos.
 - Humor nunca com corpo, peso, aparência, doença ou paciente.
+- Crianças (filhos da Dra. Carol): humor a favor delas; sem escola, uniforme, choro, banho ou
+  rotina que localize a família; vídeos delas não vão para serviços externos de IA.
 - Paródias: personagens originais, sem marcas, uniformes ou personagens protegidos por
   direito autoral.
 - Sem marca d'água de terceiros e sem tela final de editor.

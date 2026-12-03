@@ -11,6 +11,13 @@ Uso:
   python3 montar.py projeto.json --previa   # prévia leve 540x960 com marca "PRÉVIA"
   python3 montar.py projeto.json --so-cortes  # só calcula cortes e mostra a lista
 
+Recursos do JSON (v6): trechos com "zoom" [ini, fim] ou "zoom_keys" [[t, z], ...],
+"rastreio" (arquivo de motor/visao.py: a janela 9:16 acompanha a pessoa) e "transicao"
+{"tipo": fade|slideleft|circleopen|..., "dur": 0.3}; "efeitos" na linha do tempo editada
+(soco, tremor, flash, brilho, glitch, pb); "cor" com "lut" (.cube), "balanco_auto",
+"vibracao"; camadas com "x_keys"/"y_keys"/"escala_keys" e "mascara" (circulo, cortina).
+Exemplo completo em motor/README.md.
+
 Requisitos: ffmpeg com libass e libx264; Python 3.9+. Veja motor/README.md.
 """
 import json
@@ -24,6 +31,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 FONTES = os.path.join(AQUI, 'fontes')
 FFMPEG = os.environ.get('FFMPEG_PATH', 'ffmpeg')
 FFPROBE = os.environ.get('FFPROBE_PATH', 'ffprobe')
+sys.path.insert(0, AQUI)
+import keyframes as KF  # noqa: E402
 
 
 def r3(x):
@@ -77,9 +86,48 @@ def remapear(t, trechos):
     off = 0.0
     for tr in trechos:
         if tr['in'] <= t < tr['out']:
-            return off + t - tr['in']
+            return tr.get('_ini', off) + t - tr['in']
         off += tr['out'] - tr['in']
     return None
+
+
+def esc(caminho):
+    """Caminho seguro dentro do filtro do ffmpeg."""
+    return caminho.replace('\\', '/').replace(':', r'\:').replace("'", r"\'")
+
+
+def efeitos_filtros(efs):
+    """Efeitos de edição na linha do tempo final (humor/meme, ênfase)."""
+    if not efs:
+        return []
+    out = []
+    por = lambda tipo: [e for e in efs if e['tipo'] == tipo]
+    soco = KF.janelas(por('soco'), lambda a, b, e: f"between(t,{a},{b})*{e.get('intensidade', 0.18)}"
+                      f"*sin(PI*min(1,(t-{a})/{r3(max(0.05, b - a))}))")
+    trem = KF.janelas(por('tremor'), lambda a, b, e: f'between(t,{a},{b})')
+    amp = max([float(e.get('intensidade', 16)) for e in por('tremor')] or [0])
+    if por('soco') or por('tremor'):
+        z = f'(1+{soco}+{r3(2.4 * amp / W)}*{trem})'
+        out.append(f"scale=w='trunc({W}*{z}/2)*2':h='trunc({H}*{z}/2)*2':eval=frame:flags=bicubic")
+        out.append(f"crop={W}:{H}:x='(iw-{W})/2+{amp}*{trem}*sin(2*PI*11*t)':"
+                   f"y='(ih-{H})/2+{amp}*{trem}*sin(2*PI*7*t+1)'")
+    luz = []
+    if por('flash'):
+        luz.append(KF.janelas(por('flash'), lambda a, b, e: f"between(t,{a},{b})*{e.get('intensidade', 0.7)}"
+                              f"*(1-(t-{a})/{r3(max(0.05, b - a))})"))
+    if por('brilho'):
+        luz.append(KF.janelas(por('brilho'), lambda a, b, e: f"between(t,{a},{b})*({e.get('valor', 0.25)})"))
+    if luz:
+        out.append(f"eq=brightness='{'+'.join(luz)}':eval=frame")
+    for e in por('glitch'):
+        k = int(e.get('intensidade', 14))
+        out.append(f"rgbashift=rh={k}:bh=-{k}:gv={k // 2}:enable='between(t,{e['inicio']},{e['fim']})'")
+    for e in por('pb'):
+        out.append(f"hue=s=0:enable='between(t,{e['inicio']},{e['fim']})'")
+    desconhecidos = {e['tipo'] for e in efs} - {'soco', 'tremor', 'flash', 'brilho', 'glitch', 'pb'}
+    if desconhecidos:
+        raise ValueError(f'efeito desconhecido: {sorted(desconhecidos)}')
+    return out
 
 
 # ---------------------------------------------------------------- legendas (ASS)
@@ -191,8 +239,17 @@ def montar(proj_path, previa=False, so_cortes=False):
         for i, tr in enumerate(trechos):
             z0, z1 = tr.get('zoom', [1.0, 1.0])
             d = tr['out'] - tr['in']
-            z = f'({z0}+({z1}-{z0})*t/{r3(d)})'
-            if horizontal:
+            z = KF.expr(tr['zoom_keys']) if tr.get('zoom_keys') else f'({z0}+({z1}-{z0})*t/{r3(d)})'
+            rx = None
+            if tr.get('rastreio'):
+                pts = json.load(open(P(tr['rastreio']), encoding='utf-8'))['pontos']
+                pts = [[p['t'], p['x']] for p in pts if tr['in'] - 1 <= p['t'] <= tr['out'] + 1] or [[0, 0.5]]
+                rx = KF.expr(pts, desloc=tr['in'])
+            if horizontal and rx:
+                vf.append(f"[0:v]trim={tr['in']}:{tr['out']},setpts=PTS-STARTPTS,scale=-2:{H},"
+                          f"crop={W}:{H}:x='clip({rx}*iw-{W}/2,0,iw-{W})':y=0,setsar=1,fps={FPS}[s{i}]")
+                rx = None
+            elif horizontal:
                 vf.append(f"[0:v]trim={tr['in']}:{tr['out']},setpts=PTS-STARTPTS,split=2[b{i}][f{i}]")
                 vf.append(f'[b{i}]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=40:4[bb{i}]')
                 vf.append(f'[f{i}]scale={W}:-2[ff{i}]')
@@ -200,15 +257,38 @@ def montar(proj_path, previa=False, so_cortes=False):
             else:
                 vf.append(f"[0:v]trim={tr['in']}:{tr['out']},setpts=PTS-STARTPTS,"
                           f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS}[s{i}]')
+            cx = f"'clip({rx}*iw-{W}/2,0,iw-{W})'" if rx else f'(iw-{W})/2'
             vf.append(f"[s{i}]scale=w='trunc({W}*{z}/2)*2':h='trunc({H}*{z}/2)*2':eval=frame:flags=bicubic,"
-                      f"crop={W}:{H}:(iw-{W})/2:(ih-{H})*{tr.get('foco_y', 0.4)},setsar=1[v{i}]")
+                      f"crop={W}:{H}:{cx}:(ih-{H})*{tr.get('foco_y', 0.4)},setsar=1[v{i}]")
             if info['audio']:
                 af.append(f"[0:a]atrim={tr['in']}:{tr['out']},asetpts=PTS-STARTPTS,"
                           f"afade=t=in:d=0.012,afade=t=out:st={r3(max(0, d - 0.012))}:d=0.012[a{i}]")
             else:
                 af.append(f'anullsrc=r=48000:cl=mono,atrim=0:{r3(d)}[a{i}]')
         n = len(trechos)
-        vf.append(''.join(f'[v{i}][a{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=1[vc][ac0]')
+        trans = [float((tr.get('transicao') or {}).get('dur', 0.3)) if tr.get('transicao') and k < n - 1 else 0.0
+                 for k, tr in enumerate(trechos)]
+        ini = 0.0
+        for k, tr in enumerate(trechos):
+            tr['_ini'] = r3(ini)
+            ini += tr['out'] - tr['in'] - trans[k]
+        if any(trans):
+            va, aa, acum = 'v0', 'a0', trechos[0]['out'] - trechos[0]['in']
+            for k in range(1, n):
+                td, tipo = trans[k - 1], (trechos[k - 1].get('transicao') or {}).get('tipo', 'fade')
+                if td:
+                    vf.append(f'[{va}][v{k}]xfade=transition={tipo}:duration={td}:offset={r3(acum - td)}[x{k}]')
+                    af.append(f'[{aa}][a{k}]acrossfade=d={td}:c1=tri:c2=tri[y{k}]')
+                else:
+                    vf.append(f'[{va}][v{k}]concat=n=2:v=1:a=0[x{k}]')
+                    af.append(f'[{aa}][a{k}]concat=n=2:v=0:a=1[y{k}]')
+                va, aa = f'x{k}', f'y{k}'
+                acum += trechos[k]['out'] - trechos[k]['in'] - td
+            vf.append(f'[{va}]null[vc]')
+            af.append(f'[{aa}]anull[ac0]')
+            dur = acum
+        else:
+            vf.append(''.join(f'[v{i}][a{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=1[vc][ac0]')
         voz_real = info['audio']
     else:
         dur = float(proj['duracao'])
@@ -221,7 +301,19 @@ def montar(proj_path, previa=False, so_cortes=False):
     eq = (f"eq=contrast={cor.get('contraste', 1.04)}:saturation={cor.get('saturacao', 1.06)}:"
           f"gamma={cor.get('gama', 1.0)}:brightness={cor.get('brilho', 0.0)}")
     quente = ',colorbalance=rs=0.03:bs=-0.03:rm=0.02:bm=-0.02' if cor.get('quente') else ''
-    vf.append(f'[vc]{eq}{quente}[vg]')
+    extra = ''
+    if cor.get('balanco_auto'):
+        extra += ',format=gbrpf32le,grayworld,format=yuv420p'
+    if cor.get('lut'):
+        lut = (P(cor['lut']) if cor['lut'].endswith('.cube') else  # nome curto = biblioteca da skill
+               os.path.join(os.path.dirname(AQUI), 'biblioteca-recursos', 'luts', cor['lut'] + '.cube'))
+        if not os.path.isfile(lut):
+            raise FileNotFoundError(f'LUT não encontrada: {lut}')
+        extra += f",lut3d=file='{esc(os.path.relpath(lut, base_dir))}':interp=tetrahedral"
+    if cor.get('vibracao'):
+        extra += f",vibrance=intensity={cor['vibracao']}"
+    efs = efeitos_filtros(proj.get('efeitos', []))
+    vf.append(f'[vc]{eq}{quente}{extra}' + ''.join(',' + e for e in efs) + '[vg]')  # efeitos depois da cor (pb fica pb)
 
     # camadas (imagens, vídeos, animações) sobre a linha do tempo editada
     atual = 'vg'
@@ -240,10 +332,27 @@ def montar(proj_path, previa=False, so_cortes=False):
                   else f'scale={largura}:-2')
         tempo = '' if img else f',setpts=PTS-STARTPTS+{a}/TB'
         fades = (f',fade=t=in:st={a}:d={f}:alpha=1,fade=t=out:st={r3(b - f)}:d={f}:alpha=1' if f > 0 else '')
-        vf.append(f'[{idx}:v]{ajuste},format=rgba,fps={FPS}{tempo}{fades}[c{k}]')
-        x = c.get('x', '(W-w)/2')
-        y = c.get('y', '(H-h)/2')
-        vf.append(f"[{atual}][c{k}]overlay=x={x}:y={y}:enable='between(t,{a},{b})':eof_action=pass[o{k}]")
+        mov = ''
+        m = c.get('mascara')
+        if m:
+            md = r3(m.get('dur', 0.4))
+            prog = f'clip((T-{a})/{md},0,1)'
+            if m.get('tipo', 'circulo') == 'circulo':
+                cond = f'clip((hypot(W/2,H/2)*{prog}-hypot(X-W/2,Y-H/2))/12,0,1)'
+            elif m['tipo'] == 'cortina':
+                cond = f'clip((W*{prog}-X)/12,0,1)'
+            elif m['tipo'] == 'cortina_v':
+                cond = f'clip((H*{prog}-Y)/12,0,1)'
+            else:
+                raise ValueError(f"máscara desconhecida: {m['tipo']}")
+            mov += f",geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='alpha(X,Y)*{cond}'"
+        if c.get('escala_keys'):  # depois da máscara: o geq não aceita tamanho variável
+            e = KF.expr(c['escala_keys'])
+            mov += f",scale=w='trunc(iw*{e}/2)*2':h='trunc(ih*{e}/2)*2':eval=frame"
+        vf.append(f'[{idx}:v]{ajuste},format=rgba,fps={FPS}{tempo}{fades}{mov}[c{k}]')
+        x = f"'{KF.expr(c['x_keys'])}'" if c.get('x_keys') else c.get('x', '(W-w)/2')
+        y = f"'{KF.expr(c['y_keys'])}'" if c.get('y_keys') else c.get('y', '(H-h)/2')
+        vf.append(f"[{atual}][c{k}]overlay=x={x}:y={y}:enable='between(t,{a},{b})':eof_action=pass:eval=frame[o{k}]")
         atual = f'o{k}'
         idx += 1
 

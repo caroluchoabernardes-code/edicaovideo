@@ -46,9 +46,18 @@ Regras: fonte no rodapé; "ilustrativo" quando não for dado real; paleta da mar
 | C4 | Exagero intencional (zoom dramático, câmera lenta, trilha épica num prato de arroz) | ironia leve |
 | C5 | Reação curta do apresentador (olhar para a câmera, pausa) | após uma frase absurda de mito |
 | C6 | Referência cultural genérica (formato de trailer, telejornal, documentário de natureza) | enquadrar o tema com leveza |
+| C7 | Emoji-figurinha que reage à fala (pop, balanço, pulsar; `graficos.py emoji`) | vlog do dia a dia e receitas: comentar o que acontece sem precisar de texto |
+| C8 | Chuva ou estouro de emojis (`emoji --anim chuva/explosao`) | celebração, "deu certo", ingrediente final da receita, momento fofo com as crianças |
+| C9 | Legenda-meme digitada (topo, branco com contorno; `graficos.py digitar --estilo meme`) | situação do dia a dia contada como piada ("eu às 6h da manhã…") |
+| C10 | Zoom-soco + tremor (`efeitos`: soco, tremor) com som de meme | reação exagerada, flagra das crianças, "plot twist" doméstico |
+| C11 | Expectativa × realidade (mesma situação em dois planos, virada no corte) | receita que deu errado, rotina real × rotina de Instagram |
+| C12 | Flashback/nostalgia (LUT `nostalgia-filme` ou `pb-contraste` por 0,5-2 s) | "eu antigamente", lembrança, pausa dramática de brincadeira |
 
 Regras: autorização de quem aparece; sem personagens, uniformes, músicas ou logos
-protegidos; sem humor com corpo, peso, doença ou paciente.
+protegidos; sem humor com corpo, peso, doença ou paciente. **Crianças (C7-C12 em vídeos com
+Maria Júlia e João Vitor):** humor sempre a favor delas (nunca rir delas, nunca expor choro,
+birra, banho, uniforme/nome da escola ou rotina que localize a família); vídeos de crianças
+não vão para serviços externos (recorte e rastreio rodam localmente em `motor/visao.py`).
 
 ## D. B-roll cinematográfico
 
@@ -88,12 +97,13 @@ dramatização H, 1 gancho J. Registrar no storyboard o porquê de cada escolha.
 
 | Código | Recurso | Quando usar | Como produzir | Situação no motor |
 |---|---|---|---|---|
-| F1 | Recorte do apresentador (fundo trocado ou texto atrás da pessoa) | dar profundidade; texto "atrás" do Dr. Fernando no gancho | remoção de fundo por IA (Canva/Higgsfield) e camada no montar.py | depende de integração |
+| F1 | Recorte do apresentador (fundo trocado ou texto atrás da pessoa) | dar profundidade; texto "atrás" do Dr. Fernando no gancho | `visao.py recortar` (foto) ou `recortar-video` (vídeo com alfa), local | implementado (v6) |
 | F2 | Colagem animada (recortes, fita, papel, setas) | listar mitos, comparar ideias | PNG com transparência como camada + animação de entrada | camada pronta; arte a produzir |
 | F3 | Sobreposição de elementos (ícones, órgãos, números ao lado do rosto) | ilustrar o que está sendo dito | camadas com posição e tempo no projeto JSON | implementado |
 | F4 | Objeto em movimento atravessando a cena | transição com sentido (prato passa, vira infográfico) | clipe com alfa + camada | implementado (precisa do clipe) |
-| F5 | Máscara / revelação (wipe pelo contorno, círculo que abre) | revelar dado ou cena | máscara animada no ffmpeg ou no editor | não implementado |
-| F6 | Tracking (elemento preso a mão, objeto ou rosto) | rótulo seguindo o objeto | rastreamento de movimento (CapCut, After Effects, Runway) | depende de integração |
+| F5 | Máscara / revelação (wipe pelo contorno, círculo que abre) | revelar dado ou cena | camada com `"mascara": {"tipo": "circulo"/"cortina"/"cortina_v"}`; transição `xfade` entre trechos | implementado (v6) |
+| F6 | Tracking (elemento preso a mão, objeto ou rosto) | rótulo seguindo o objeto | pessoa: `visao.py rastrear` + keyframes da camada (`x_keys`/`y_keys`); mão/objeto pequeno: CapCut | parcial (v6): pessoa sim, objeto pequeno não |
+| F8 | Figurinha recortada (pessoa ou prato com borda branca, estilo scrapbook) | vlog, lista, receita, capa | `visao.py recortar --contorno 14` + camada com `escala_keys` | implementado (v6) |
 | F7 | Interação apresentador × grafismo (ele "empurra", aponta, segura o gráfico) | momento de virada, humor | gravar o gesto sabendo o tempo do grafismo + camada sincronizada | implementado se o gesto for gravado no tempo certo |
 
 ## G. Motion design
@@ -132,6 +142,7 @@ alguém. Dramatização precisa de quem atua e de autorização de imagem.
 | I6 | Trilha com ducking (abaixa quando há fala) | o vídeo todo | implementado (precisa da música licenciada) |
 | I7 | Pausa estratégica (0,3-0,6 s de silêncio total) | antes da frase mais importante | implementado (trecho de silêncio no projeto) |
 | I8 | Sincronia audiovisual (corte e grafismo na batida) | ritmo esportivo e provocativo | manual: tempos no projeto JSON |
+| I9 | Sons de humor (boing, arranhão de disco, apito sobe/desce, erro, tcharam, pulo, brilho, ding, digitação, grave) | vlog, receita, momentos com as crianças, memes | implementado (v6, `graficos.py sfx`, sintetizados: uso comercial livre) |
 
 Regra: som sustenta, não compete. Voz sempre inteligível; efeitos −12 a −18 dB abaixo da
 voz; no máximo 1 efeito a cada 2-3 s.
@@ -163,3 +174,6 @@ Regra: o gancho precisa ser cumprido pelo vídeo (sem clickbait).
 | Mitos de dieta | C3, C4, C5, B5, F2, H5, J4 |
 | Assinatura do app | E1, E5, E6, D6, C1 |
 | Institucional | D4, D5, E4 |
+| Vlog do dia a dia (Dra. Carol) | D5, C7, C9, C11, F8, I9 · LUT `vlog-luminoso` |
+| Receita (Dra. Carol, LigDoctor Nutri) | D2, C7, C8, G6, I9 · LUT `receita-apetitosa` |
+| Momento com as crianças (humor) | D5, C8, C10, C12, I9 · regras de crianças em C |

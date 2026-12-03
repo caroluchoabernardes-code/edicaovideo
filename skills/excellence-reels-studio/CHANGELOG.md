@@ -2,6 +2,21 @@
 
 Cada versão tem um backup ZIP próprio. **Nenhum backup anterior é sobrescrito.**
 
+## v6 (2026-12-03): estilos vlog/receita/humor, inteligência criativa e motor avançado
+- Modo B (`motor/criativo.py` + `fluxos/roteiro-proprio.md`): roteiro próprio, sem depender de
+  referência; plano criativo por função narrativa (13 funções), emoção, porquê e recurso.
+- `fluxos/inteligencia-criativa.md`: por que cada recurso entra em cada momento (com o exemplo
+  do personagem musculoso do Dr. Fernando).
+- Biblioteca de técnicas v2: ficha completa (origem, objetivo, momento, mecanismo, perfis,
+  complexidade, ferramentas, custo, exemplos, quando não usar, histórico, desempenho real),
+  6 categorias. T-001 a T-005 propostas a partir das 5 referências de vlog (aguardam aprovação).
+- Motor: transcrição local (Whisper), rastreio e reenquadramento por pessoa, recorte/figurinha,
+  keyframes, transições, máscaras animadas, efeitos de meme (soco, tremor, flash, glitch, P&B),
+  7 LUTs próprias, balanço de branco, emoji animado, texto digitado, 11 sons de humor novos.
+- Estilos pessoais da Dra. Carol (vlog, receita, crianças) com regras de privacidade.
+- Validação Higgsfield/Kairogen só por consulta (sem créditos).
+- 54 testes (28 da v5 + 26 novos). Auditoria reescrita (v6).
+
 ## v5 (2026-12-03): estrutura operacional para referências, validada por testes
 - `fluxos/referencia.md` + `templates/pacote-referencia.md`: referência → 10 entregáveis.
 - `motor/referencia.py`: engenharia reversa medida (cortes, ritmo, gancho, áudio, efeitos,

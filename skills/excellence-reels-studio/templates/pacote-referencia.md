@@ -33,6 +33,13 @@ Base medida: `analise/diagnostico-automatico.md` (números). Base visual: `anali
 | Autoridade | | | |
 | Conversão, CTA e encerramento | | | |
 
+**Mapa de batidas** (inteligência criativa, `fluxos/inteligencia-criativa.md`): cada momento com
+função, emoção e o porquê. Sem esta tabela o diagnóstico não está completo.
+
+| Tempo | O que acontece | Função narrativa | Emoção-alvo | Por que neste momento | Como adaptar (recurso nosso) |
+|---|---|---|---|---|---|
+| 0,0-1,5 s | | gancho | | | |
+
 **Pontos fracos da referência** (o que faremos melhor): «»
 
 **Técnicas candidatas à biblioteca** (só entram depois da aprovação): «nome · mecanismo · quando usar»

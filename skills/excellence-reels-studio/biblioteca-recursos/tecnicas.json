@@ -1,4 +1,195 @@
 {
-  "versao": 1,
-  "tecnicas": []
+  "versao": 2,
+  "tecnicas": [
+    {
+      "codigo": "T-001",
+      "nome": "Caderno-colagem com figurinhas",
+      "categoria": "vlog-humor",
+      "origem": "ref-001 (modelo CapCut \"Coisas que eu acho chique\", enviado em 2026-12-03)",
+      "objetivo_narrativo": "transformar uma lista em diário pessoal visual",
+      "funcoes": [
+        "lista",
+        "identificacao"
+      ],
+      "momento_ideal": "corpo do vídeo, listas de 3 a 5 itens (8-25 s)",
+      "mecanismo_retencao": "cada item que entra é uma micro-recompensa (progresso visível) e a estética de diário pessoal cria intimidade; a pessoa recortada \"mora\" dentro do caderno",
+      "emocao": "afeto / identificação",
+      "como_aplicar": "fundo de papel quadriculado com fita e rabiscos na paleta do perfil; a pessoa recortada com borda branca entra com salto (escala 0,9→1,05→1); cada item é digitado no papel; troca de foto/pose a cada item; som de pop ou digitação",
+      "perfis": [
+        "dra-carol",
+        "ligdoctor-nutri"
+      ],
+      "complexidade": "media",
+      "ferramentas": [
+        "visao.py recortar --contorno 14",
+        "graficos.py digitar --estilo nota",
+        "montar.py camadas com escala_keys",
+        "graficos.py sfx (pop, digitacao)"
+      ],
+      "custo_estimado": "R$ 0 (tudo local)",
+      "exemplos": [
+        "3 coisas que nunca faltam na minha geladeira",
+        "o que vai na lancheira das crianças",
+        "hábitos que eu acho chique (versão saúde)"
+      ],
+      "quando_nao_usar": "conteúdo técnico denso, perfil Dr. Fernando (tom de autoridade), listas com mais de 5 itens, peças de publicidade premium do Excellence Health",
+      "grupo": "F",
+      "status": "proposta",
+      "proposta_em": "2026-12-03",
+      "aprovada_em": null,
+      "historico": [],
+      "desempenho": []
+    },
+    {
+      "codigo": "T-002",
+      "nome": "Diálogo com o \"chat\" (escalada de pedidos)",
+      "categoria": "publicidade-criativa",
+      "origem": "ref-002 (modelo CapCut \"chat, clareia essa foto\", enviado em 2026-12-03)",
+      "objetivo_narrativo": "humor de reconhecimento que pode virar demonstração do app",
+      "funcoes": [
+        "gancho",
+        "humor",
+        "virada"
+      ],
+      "momento_ideal": "gancho (0-1,5 s) e todo o vídeo curto de humor",
+      "mecanismo_retencao": "regra de três com exagero: cada pedido muda a imagem literalmente, o terceiro passa do ponto e o desfecho volta ao início; reconhece um hábito atual (pedir tudo para a IA) e cria antecipação do próximo pedido",
+      "emocao": "riso / reconhecimento",
+      "como_aplicar": "voz off ou legenda entre aspas com o pedido (\"chat, …\"); a imagem responde ao pedido com efeito real (brilho, LUT, recorte, emoji); 3 pedidos em 6-12 s; o último reverte tudo; som de \"brilho\" a cada pedido e \"erro\" no exagero",
+      "perfis": [
+        "dra-carol",
+        "ligdoctor-nutri"
+      ],
+      "complexidade": "baixa",
+      "ferramentas": [
+        "montar.py efeitos brilho/pb + cor.lut",
+        "graficos.py digitar --estilo meme",
+        "graficos.py sfx (brilho, erro)"
+      ],
+      "custo_estimado": "R$ 0 (local)",
+      "exemplos": [
+        "LigDoctor Nutri: \"chat, deixa essa marmita mais equilibrada\" → a IA do app analisa a foto (E5)",
+        "Dra. Carol: \"chat, organiza minha semana de refeições\" → caos com as crianças"
+      ],
+      "quando_nao_usar": "qualquer pedido sobre corpo, peso ou aparência (\"chat, me deixa mais magra\" é vedado); Excellence Health (tom premium); Dr. Fernando falando de medicamento",
+      "grupo": "C",
+      "status": "proposta",
+      "proposta_em": "2026-12-03",
+      "aprovada_em": null,
+      "historico": [],
+      "desempenho": []
+    },
+    {
+      "codigo": "T-003",
+      "nome": "Moldura de afeto em loop",
+      "categoria": "vlog-humor",
+      "origem": "ref-003 (modelo CapCut de foto de criança com rabiscos, enviado em 2026-12-03)",
+      "objetivo_narrativo": "conexão e memória afetiva da marca pessoal",
+      "funcoes": [
+        "emocao"
+      ],
+      "momento_ideal": "momento de emoção ou fechamento afetivo (até 15 s)",
+      "mecanismo_retencao": "close afetivo + rabiscos desenhados à mão (corações, brilhos, palavra em arco) geram ternura; o loop curto de 2-3 imagens incentiva rever",
+      "emocao": "ternura",
+      "como_aplicar": "close real (foto ou vídeo curto), rabiscos animados em volta do rosto/objeto em ciclo de 2-3 quadros, música suave; sem texto ou com uma palavra",
+      "perfis": [
+        "dra-carol"
+      ],
+      "complexidade": "media",
+      "ferramentas": [
+        "graficos.py emoji --anim pulsar/flutuar (aproximação)",
+        "rabiscos desenhados à mão: arte a produzir (não existe gerador automático)"
+      ],
+      "custo_estimado": "R$ 0 com emoji; rabiscos exigem arte própria",
+      "exemplos": [
+        "prato preferido das crianças com corações",
+        "bastidor do aniversário (sem localizar a família)"
+      ],
+      "quando_nao_usar": "rosto de criança sem decisão expressa dos pais para aquele vídeo; uniforme, escola ou rotina identificável; qualquer peça de venda",
+      "grupo": "C",
+      "status": "proposta",
+      "proposta_em": "2026-12-03",
+      "aprovada_em": null,
+      "historico": [],
+      "desempenho": []
+    },
+    {
+      "codigo": "T-004",
+      "nome": "Objeção → resposta em b-roll",
+      "categoria": "publicidade-premium",
+      "origem": "ref-004 (modelo CapCut \"Você está com medo de quê?\", enviado em 2026-12-03)",
+      "objetivo_narrativo": "desmontar objeções sem fala, com estética premium",
+      "funcoes": [
+        "gancho",
+        "tensao",
+        "lista",
+        "virada"
+      ],
+      "momento_ideal": "gancho + corpo de vídeos de 15-25 s sem fala",
+      "mecanismo_retencao": "ciclos curtos de pergunta e resposta (2-3 s cada) mantêm a curiosidade renovada; corte na batida reforça o ritmo; o fechamento volta ao gancho e convida a rever",
+      "emocao": "coragem / alívio",
+      "como_aplicar": "gancho em caixa de destaque (\"Você está com medo de quê?\"); cada plano de b-roll estético traz uma objeção de uma palavra + resposta curta; corte na batida; frase final de virada; fim que encaixa no início (loop)",
+      "perfis": [
+        "dr-fernando",
+        "excellence-health",
+        "dra-carol"
+      ],
+      "complexidade": "media",
+      "ferramentas": [
+        "montar.py transicao xfade + cortes na batida",
+        "graficos.py digitar --estilo caixa",
+        "cor.lut premium-quente ou clinico-limpo",
+        "b-roll próprio"
+      ],
+      "custo_estimado": "R$ 0 com b-roll próprio; b-roll por IA consome créditos (só com OK)",
+      "exemplos": [
+        "Excellence Health: \"Medo de perder músculo? Acompanhamos sua composição corporal.\"",
+        "Dr. Fernando: \"Vergonha de começar? Todo tratamento começa por uma conversa.\""
+      ],
+      "quando_nao_usar": "quando a resposta vira promessa de resultado (\"vai emagrecer\"), preço ou garantia; temas que exigem explicação científica falada",
+      "grupo": "G",
+      "status": "proposta",
+      "proposta_em": "2026-12-03",
+      "aprovada_em": null,
+      "historico": [],
+      "desempenho": []
+    },
+    {
+      "codigo": "T-005",
+      "nome": "Trocadilho-legenda sobre selfie",
+      "categoria": "nutricao-identificacao",
+      "origem": "ref-005 (modelo CapCut \"acordei igual um boleto\", enviado em 2026-12-03)",
+      "objetivo_narrativo": "presença diária leve e humana",
+      "funcoes": [
+        "gancho",
+        "identificacao",
+        "humor"
+      ],
+      "momento_ideal": "abertura do dia, stories e Reels curtos (5-12 s)",
+      "mecanismo_retencao": "humor verbal em primeira pessoa + identificação com o momento (manhã, cansaço) é consumido em 2 s e compartilhado como \"sou eu\"; custo de produção mínimo",
+      "emocao": "riso / reconhecimento",
+      "como_aplicar": "selfie/vídeo parado do momento real; legenda-trocadilho digitada (2-3 linhas) com figurinhas pequenas; subtítulo curto em caixa (\"Bom dia / Bora vencer\")",
+      "perfis": [
+        "dra-carol",
+        "ligdoctor-nutri"
+      ],
+      "complexidade": "baixa",
+      "ferramentas": [
+        "graficos.py digitar --estilo meme ou caixa",
+        "graficos.py emoji --anim flutuar",
+        "cor.lut vlog-luminoso"
+      ],
+      "custo_estimado": "R$ 0 (local)",
+      "exemplos": [
+        "\"acordei no modo marmita: pronta e organizada\"",
+        "\"meu café da manhã tem mais fibra que meu sono tem horas\""
+      ],
+      "quando_nao_usar": "Dr. Fernando e Excellence Health; trocadilho que banalize doença, corpo ou medicamento",
+      "grupo": "C",
+      "status": "proposta",
+      "proposta_em": "2026-12-03",
+      "aprovada_em": null,
+      "historico": [],
+      "desempenho": []
+    }
+  ]
 }

@@ -1,4 +1,4 @@
-# Motor de produção (v4)
+# Motor de produção (v6)
 
 Três programas que fazem a skill **produzir vídeo**, e não só roteiro:
 
@@ -70,9 +70,9 @@ o módulo do perfil. Logo só entra com `--logo`, e somente um arquivo de `marca
 
 ## Limites conhecidos
 
-Veja `references/auditoria-tecnica.md`. Ainda não há: reenquadramento que segue o rosto,
-tracking, máscaras animadas, LUTs e render incremental. A transcrição depende do Whisper
-(no Mac, ou na nuvem com huggingface.co liberado).
+Veja `references/auditoria-tecnica.md`. Ainda não há: tracking de objeto pequeno/mão,
+segmentação de vídeo em tempo real (o recorte de vídeo é quadro a quadro, lento), render
+incremental e música licenciada na biblioteca.
 
 ## Novos na v5
 
@@ -85,3 +85,60 @@ tracking, máscaras animadas, LUTs e render incremental. A transcrição depende
 | `documento.py` | PDF de pacotes e de teleprompter |
 
 Testes: `bash tests/rodar.sh` (rodar depois de qualquer mudança no motor).
+
+## Novos na v6
+
+| Arquivo | Para quê |
+|---|---|
+| `transcrever.py` | Transcrição local palavra a palavra (Whisper small ONNX; nada sai da máquina) |
+| `visao.py` + `visao.mjs` | Rastreio de pessoa (YOLOS-tiny) e recorte com transparência (MODNet), locais, licença Apache-2.0 |
+| `keyframes.py` | Keyframes suaves → expressões do ffmpeg (zoom, posição, escala, rastreio) |
+| `luts.py` | Gera a biblioteca de LUTs própria em `biblioteca-recursos/luts/` |
+| `criativo.py` | Modo B: plano criativo a partir de roteiro próprio (função, emoção, recurso, porquê) |
+| `fontes/NotoColorEmoji.ttf` | Emojis coloridos (OFL), usados por `graficos.py emoji` |
+
+Campos novos do `projeto.json`:
+
+```json
+{
+  "trechos": [
+    {"in": 0, "out": 2.5, "rastreio": "rastreio.json", "transicao": {"tipo": "circleopen", "dur": 0.4}},
+    {"in": 3, "out": 6, "zoom_keys": [[0, 1.0], [0.5, 1.3], [2.5, 1.05]]}
+  ],
+  "efeitos": [
+    {"tipo": "soco", "inicio": 0.5, "fim": 0.8, "intensidade": 0.18},
+    {"tipo": "tremor", "inicio": 1.2, "fim": 1.6, "intensidade": 16},
+    {"tipo": "flash", "inicio": 2.0, "fim": 2.3},
+    {"tipo": "brilho", "inicio": 3.0, "fim": 3.5, "valor": 0.3},
+    {"tipo": "glitch", "inicio": 3.6, "fim": 3.9},
+    {"tipo": "pb", "inicio": 4.0, "fim": 4.5}
+  ],
+  "cor": {"lut": "vlog-luminoso", "balanco_auto": true, "vibracao": 0.2},
+  "camadas": [
+    {"arquivo": "rec/emoji.mov", "inicio": 0.3, "fim": 1.8, "x_keys": [[0.3, -300], [0.8, 0]], "y": 0},
+    {"arquivo": "rec/titulo.mov", "inicio": 2.6, "fim": 4.6, "mascara": {"tipo": "circulo", "dur": 0.5},
+     "escala_keys": [[2.6, 0.6], [3.2, 1.0]]}
+  ]
+}
+```
+
+- `rastreio`: gerado por `python3 motor/visao.py rastrear bruto.mov rastreio.json`. Em vídeo
+  horizontal, a janela 9:16 acompanha a pessoa; em vertical com zoom, o recorte acompanha.
+- `transicao` (entre um trecho e o próximo): qualquer transição do `xfade` do ffmpeg (fade,
+  slideleft, circleopen, wipeup, smoothleft, …). A duração encurta o vídeo.
+- `efeitos`: na linha do tempo já editada (segundos do vídeo final).
+- `lut`: nome curto da biblioteca ou caminho de um `.cube`.
+- Camadas: `x_keys`/`y_keys`/`escala_keys` em segundos do vídeo final; `mascara` revela a camada
+  (círculo que abre, cortina horizontal ou vertical).
+
+Grafismos novos:
+
+```bash
+python3 motor/graficos.py emoji   rec/emoji.mov --emoji "😂" --anim pop --x 800 --y 600 --tamanho 240 --dur 1.5
+python3 motor/graficos.py emoji   rec/chuva.mov --emoji "🍌|🥚|🌾" --anim chuva --tamanho 140 --dur 3
+python3 motor/graficos.py digitar rec/meme.mov  --texto "eu às 6h da manhã" --estilo meme --tamanho 80
+python3 motor/visao.py recortar foto.jpg rec/figurinha.png --contorno 14
+```
+
+Sons novos (`graficos.py sfx`): boing, ding, brilho, arranhao, apito-sobe, apito-desce, grave,
+erro, tcharam, digitacao, pulo. Todos sintetizados pelo próprio motor: uso comercial livre.
