@@ -1,98 +1,101 @@
 ---
 name: excellence-reels-studio
 description: >
-  Sistema interno de produção e edição de Reels profissionais (9:16, 1080×1920) para o
-  ecossistema Excellence/LigDoctor: Dra. Carol Uchoa, Dr. Fernando Bernardes, Excellence
-  Health, LigDoctor Nutri, LigDoctor Prevent e Excellence Educação. Use quando pedirem um
-  Reel, roteiro, storyboard, edição, legenda, capa ou plano de produção de vídeo curto para
-  qualquer um desses perfis. Entrega roteiro, storyboard cronometrado, legendas com destaques,
-  prompts de imagem/vídeo, sound design, orientações de edição, capa, legenda de publicação e
-  referências científicas verificadas, e só renderiza depois da aprovação.
+  Estrutura central de edição audiovisual de Reels (9:16, 1080×1920) com módulos de
+  identidade e linguagem por perfil: Dr. Fernando Bernardes (principal), Dra. Maria Carolina
+  Uchoa, LigDoctor Nutri e Excellence Health. Use quando pedirem Reel, roteiro, storyboard,
+  edição de vídeo bruto, legenda, capa ou plano de produção para esses perfis. Identifica o
+  perfil, aplica logo, paleta, tipografia, linguagem, legendas, ritmo, recursos visuais, CTA e
+  encerramento, escolhe a modalidade e os recursos da biblioteca conforme a narrativa, e só
+  renderiza após aprovação.
 ---
 
 # Excellence Reels Studio
 
-Padrão interno de produção audiovisual. O objetivo de todo Reel é **parar o scroll, prender
-até o fim e deixar uma ideia clara**, com rigor científico e dentro das normas de publicidade
-em saúde. A edição conta a história; ela não decora a fala.
+Uma estrutura central de edição + módulos independentes por perfil. O objetivo de todo Reel
+é **parar o scroll, prender até o fim e deixar uma ideia clara**, com rigor científico e
+dentro das normas de publicidade em saúde. A edição conta a história; não decora a fala.
 
-## Arquivos desta skill
+## Perfis atendidos
 
-| Caminho | Para que serve |
+| Perfil | Módulo | Direcionamento | Prioridade |
+|---|---|---|---|
+| Dr. Fernando Bernardes | `perfis/dr-fernando.md` | Medicina, emagrecimento, hipertrofia, saúde metabólica | **Principal** |
+| Dra. Maria Carolina Uchoa | `perfis/dra-carol.md` | Microbiota, nutrição, emagrecimento, saúde feminina | Alta |
+| LigDoctor Nutri | `perfis/ligdoctor-nutri.md` | Tecnologia, alimentação, conversão de assinantes | Alta |
+| Excellence Health | `perfis/excellence-health.md` | Acompanhamento médico e nutricional, premium | Alta |
+| LigDoctor Prevent | `perfis/outros.md` | Corporativo, só sob demanda | Baixa |
+| Excellence Educação | `perfis/outros.md` | Produção pausada | Pausada |
+
+Não desenvolver material para Prevent ou Educação sem pedido explícito.
+
+## Mapa de arquivos
+
+| Pasta | Conteúdo |
 |---|---|
-| `brands/brands.json` | Perfis e marcas: paleta, fontes, logos, tom, regras. **Ler antes de qualquer Reel.** |
-| `brands/README.md` | O que foi confirmado, de onde veio e o que ainda falta de cada marca |
-| `references/padrao-edicao.md` | Padrão obrigatório de edição (gancho, legendas, zoom, b-roll, infográficos, som, cor, áudio, humor) |
-| `references/compliance-saude.md` | Regras de publicidade em saúde (CFM, CFN) e checagem científica |
-| `references/prompts-ia.md` | Como escrever prompts de imagem e vídeo que não pareçam artificiais |
-| `templates/briefing.md` | Perguntas de entrada de cada Reel |
-| `templates/roteiro-storyboard.md` | Modelo do pacote de entrega |
-| `styles/` | Estilos extraídos de vídeos de referência (ex.: `reel-explicativo-karaoke-roxo`). São referência técnica, não limite criativo |
-| `projetos/` | Um diretório por Reel produzido, com o pacote aprovado |
+| `perfis/` | Um módulo por perfil: logo, paleta, tipografia, linguagem, legendas, ritmo, recursos, CTA, encerramento |
+| `marcas-oficiais/` | **Somente** arquivos oficiais enviados pela Dra. Carol (logos, fontes, manuais). Nada da internet |
+| `modalidades/modalidades.md` | As 8 modalidades de Reel e quando usar cada uma |
+| `biblioteca-recursos/recursos.md` | Biblioteca de recursos visuais e matriz de seleção por assunto |
+| `fluxos/` | `video-bruto.md` (quando chega gravação) e `tema.md` (quando chega só o tema) |
+| `references/` | Padrão de edição, compliance em saúde, prompts de IA |
+| `styles/` | Estilos extraídos de vídeos (ex.: NAD+). Referência de qualidade técnica, não template |
+| `templates/` | Briefing e modelo do pacote de entrega |
+| `projetos/` | Um diretório por Reel, com o pacote aprovado e o aprendizado |
 
-## Fluxo de trabalho (sempre nesta ordem)
+## Como decidir (sempre nesta ordem)
 
-1. **Briefing.** Preencher `templates/briefing.md` com o que o pedido traz. Buscar o que faltar
-   nos arquivos, no Drive e nos projetos antes de perguntar. Só perguntar o que for
-   indispensável e não localizável.
-2. **Marca.** Carregar o perfil em `brands/brands.json`. Usar só cores, fontes e logos
-   registrados como `confirmado`. Nunca inventar ou redesenhar logo. Se o perfil estiver
-   `pendente`, usar o neutro do sistema e avisar.
-3. **Ciência.** Levantar 3-6 referências verificáveis (PubMed, diretrizes). Cada afirmação
-   do roteiro precisa apontar para uma delas. Números só com fonte na tela.
-4. **Roteiro.** Na voz do perfil (ver `voz` em `brands.json`). Gancho verbal + visual em até
-   3 s. Uma ideia por frase. 2,6-3,2 palavras/s.
-5. **Storyboard cronometrado.** Seguir `references/padrao-edicao.md`. Cada cena diz o que se
-   vê, o que se lê, o que se ouve e por que ela existe na história.
-6. **Pacote completo** (modelo em `templates/roteiro-storyboard.md`): legendas e destaques,
-   prompts de IA, efeitos sonoros, orientações de edição, capa, legenda de publicação,
-   referências e checklist de compliance.
-7. **Aprovação.** Apresentar o pacote e **parar**. Nada é renderizado, publicado ou enviado
-   sem o OK explícito.
-8. **Produção** (após OK). Gravação ou captação, geração de b-roll, montagem com o motor do
-   edicaovideo (`src/editor.js`, `src/captions.js`) ou Remotion, e checagem final pelo
-   checklist de qualidade.
-9. **Aprendizado.** Registrar no `projetos/<n>/` o que foi aprovado e o desempenho, quando
-   houver, para evoluir o padrão.
+1. **Identificar o perfil.** Pelo pedido, por quem fala no vídeo ou pelo tema. Se ambíguo
+   entre dois perfis, perguntar. Carregar o módulo em `perfis/`.
+2. **Identificar a entrada.**
+   - Vídeo bruto → `fluxos/video-bruto.md` (não pedir roteiro escrito).
+   - Só tema → `fluxos/tema.md` (escrever o roteiro completo).
+3. **Escolher a modalidade** em `modalidades/modalidades.md` conforme objetivo e público.
+   Pode combinar duas (ex.: provocativo + científico).
+4. **Selecionar recursos** em `biblioteca-recursos/recursos.md` conforme o assunto de cada
+   trecho. Variar entre vídeos: consultar `projetos/` para não repetir a mesma fórmula.
+5. **Aplicar a identidade** do módulo do perfil: logo, cores, fontes, legenda, CTA e
+   encerramento.
+6. **Montar o pacote** (`templates/roteiro-storyboard.md`) e **parar para aprovação**.
+7. **Produzir** só depois do OK; conferir o checklist final.
+8. **Registrar o aprendizado** em `projetos/<n>/aprendizado.md` (o que foi aprovado,
+   ajustado e, quando houver, o desempenho).
 
-## Padrão mínimo (resumo; detalhes em `references/padrao-edicao.md`)
+## Regras de marca (inegociáveis)
 
-- 9:16, 1080×1920 ou mais, 30 fps, áudio −14 LUFS integrado, voz limpa sem eco.
-- Gancho verbal e visual nos primeiros 3 s; primeira imagem já em movimento.
-- Legenda dinâmica sincronizada à fala, 2-5 palavras por tela, palavra-chave destacada na cor
-  de destaque da marca; acentos corretos; revisão ortográfica obrigatória.
-- Troca de enquadramento ou estímulo visual a cada 1,5-3 s; zoom só quando reforça uma ideia.
-- B-roll sempre ligado ao que está sendo dito naquele segundo; nada de imagem genérica
-  repetida.
-- Infográfico animado sempre que houver número, proporção, processo ou comparação.
-- Transições discretas (corte seco, match cut, whip curto); nada de efeito de apresentação.
-- Sound design com função: whoosh em transição, pop em destaque, impacto em virada, silêncio
-  curto antes da frase mais importante.
-- Humor inteligente só se o tema permitir e sem ridicularizar pacientes ou corpos.
+- Usar **somente** logos e arquivos de `marcas-oficiais/`. Nunca buscar, baixar, recriar,
+  redesenhar ou substituir logotipos por versões da internet ou de outras pastas sem
+  autorização explícita da Dra. Carol.
+- Se o logo oficial do perfil não estiver em `marcas-oficiais/`, produzir sem logo e avisar.
+- LigDoctor e LigDoctor Nutri são identidades distintas. Não usar a logo da LigDoctor em
+  peças da LigDoctor Nutri.
+- Não misturar paleta, público, preço ou linguagem entre perfis.
 
-## Regras inegociáveis
+## Regras de conteúdo (inegociáveis)
 
-- Nunca inventar dado, estudo, preço, resultado, logo ou credencial.
-- Proporções ilustrativas são marcadas como "ilustrativo" na tela.
+- Nunca inventar dado, estudo, preço, resultado ou credencial.
+- Toda afirmação científica com referência verificável; números com fonte na tela;
+  proporções didáticas marcadas como "ilustrativo".
 - Sem antes e depois, sem promessa de resultado, sem prazo de melhora.
-- Excellence Health: **preço nunca aparece** em conteúdo público.
-- LigDoctor B2B/Prevent corporativo: compliance CFM obrigatório em todas as peças.
-- Peças médicas: nome do médico + CRM (e RQE, se citar especialidade) na tela ou legenda.
-- Medicamento: só pelo princípio ativo, sem incentivar uso sem prescrição.
-- Não misturar paleta, público ou preço entre marcas.
-- Não copiar rostos, falas, logos ou marcas d'água de vídeos de referência.
-- Nenhum vídeo final com tela de encerramento do editor (CapCut etc.) ou marca d'água de
-  terceiros.
+- Excellence Health: preço nunca aparece em conteúdo público.
+- Peças médicas: nome + CRM (e RQE se citar especialidade). Medicamentos pelo princípio
+  ativo, sempre com prescrição e acompanhamento.
+- Nutricionista não prescreve nem aplica medicamentos; não associar a Dra. Carol a
+  procedimentos médicos.
+- Humor nunca com corpo, peso, aparência, doença ou paciente.
+- Paródias: personagens originais, sem marcas, uniformes ou personagens protegidos por
+  direito autoral.
+- Sem marca d'água de terceiros e sem tela final de editor.
 
-## Checklist final de qualidade (o renderizador confere antes de entregar)
+## Checklist final de qualidade
 
+- [ ] Perfil, modalidade e recursos escolhidos estão registrados no pacote
 - [ ] Gancho verbal e visual até 3,0 s
-- [ ] Nenhuma tomada parada por mais de 3 s sem movimento, zoom ou elemento novo
-- [ ] Legenda sincronizada (desvio ≤ 0,15 s), ortografia revisada, termos técnicos conferidos
-- [ ] Só cores e fontes da marca escolhida; logo original, sem distorção
-- [ ] Cada número na tela tem fonte; ilustrativos marcados
-- [ ] Áudio: −14 LUFS, picos ≤ −1 dBTP, trilha −18 a −22 dB abaixo da voz
+- [ ] Nenhuma tomada parada por mais de 3 s sem elemento novo
+- [ ] Legenda sincronizada (desvio ≤ 0,15 s), ortografia e termos técnicos revisados
+- [ ] Logo, cores e fontes só de `marcas-oficiais/` e do módulo do perfil
+- [ ] Números com fonte; ilustrativos marcados
+- [ ] Áudio −14 LUFS, pico ≤ −1 dBTP, trilha −18 a −22 dB abaixo da voz
 - [ ] Texto dentro das margens seguras (topo 12%, base 18%, laterais 6%)
-- [ ] CRM/RQE quando houver médico; nenhuma promessa; sem preço (Excellence Health)
-- [ ] Sem marca d'água de terceiros, sem tela final de editor
-- [ ] Exportado em 1080×1920 ou mais, H.264/H.265, ≥ 10 Mbps
+- [ ] Registro profissional presente quando houver orientação; sem promessa; sem preço (Excellence Health)
+- [ ] Exportado em 1080×1920 ou mais, 30 fps, H.264/H.265, ≥ 10 Mbps

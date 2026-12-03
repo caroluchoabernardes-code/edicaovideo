@@ -3,7 +3,9 @@
 Preencher com o que o pedido traz; buscar o resto nos arquivos antes de perguntar.
 
 - **Tema:**
-- **Perfil (quem fala):** Dra. Carol | Dr. Fernando | Excellence Health | LigDoctor Nutri | LigDoctor Prevent | Excellence Educação
+- **Perfil (quem fala):** Dr. Fernando | Dra. Carol | LigDoctor Nutri | Excellence Health
+- **Entrada:** vídeo bruto | só o tema
+- **Modalidade (ver modalidades/modalidades.md):**
 - **Marca da peça (paleta/logo):**
 - **Público:**
 - **Objetivo (o que a pessoa deve entender ou fazer):**

@@ -1,6 +1,6 @@
 # Reel 001 — Você perdeu peso ou perdeu músculo?
 
-**Perfil:** Dr. Fernando Bernardes · **Marca da peça:** Excellence Health (azul-marinho
+**Modalidade:** médico explicativo + humor leve · **Recursos:** C1, B2, B1, B3, A2, D5, B6, E4, D4 · **Perfil:** Dr. Fernando Bernardes (`perfis/dr-fernando.md`) · **Marca da peça:** Excellence Health (azul-marinho
 #1C2A4A, dourado #C4A060, creme #F7F2E8, branco) · **Duração:** ~53 s · **Formato:** 9:16,
 1080×1920 · **Status:** aguardando aprovação (nada foi renderizado)
 
